@@ -7,6 +7,7 @@ const connectToDatabase = () => connection.connect(process.env.MONGODB_URI);
 async function initializeIndexes() {
   try {
     const db = await connectToDatabase();
+    await require('../services/community/environments').indexes(db);
     const usersCollection = db.collection('users');
 
     const indexes = await usersCollection.listIndexes().toArray().catch((error) => {

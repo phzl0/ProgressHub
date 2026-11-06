@@ -13,3 +13,6 @@ backups/
 __pycache__/
 
 performance-*.json
+
+# Generated frontend bundle
+client/build/

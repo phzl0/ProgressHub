@@ -211,3 +211,21 @@ A disponibilidade depende da versão e da configuração do ambiente. Limites e 
 O Progress Hub evolui a partir do [QuestLog, de hussaino03](https://github.com/hussaino03/QuestLog), originalmente voltado à produtividade gamificada. O nome do repositório e partes do código preservam essa origem.
 
 Adaptação e manutenção: [phzl0](https://github.com/phzl0). Consulte a [licença do repositório](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/LICENSE) e os guias técnicos da branch da comunidade.
+
+
+## Ambientes privados para turmas e equipes — Beta em desenvolvimento
+
+Nova interface separada com menu lateral: dashboard do responsável e do participante, projetos públicos do GitHub, atividades, entregas com avaliação manual, acompanhamento por período e chat exclusivo dos membros. Cadastro e aceite de convite continuam na interface padrão. A gestão exige GitHub e uma senha adicional; participantes entram por convite.
+
+**Disponível na branch `feat/private-learning-environments`, para teste local. Não foi publicada no site online.** O laboratório usa banco/volume próprios e portas 3100/3101, sem usar o Atlas de produção.
+
+Consulte [o guia completo de ambientes privados](docs/PRIVATE_ENVIRONMENTS.md) para instalação Docker, OAuth local separado, permissões, dados coletados, testes e limitações.
+
+## Ideias a desenvolver
+
+- Evoluir ambientes privados para professores/equipes com rubricas de avaliação, exportação de relatórios e equipes por atividade.
+- Convidar pessoas específicas, acrescentar monitores/coadministradores e integrar GitHub Classroom.
+- Registrar entregas por commit/PR, histórico de avaliações e trilha de auditoria.
+- Desenvolver recuperação da senha do ambiente, arquivamento, retenção e exclusão completa de dados.
+- Criar notificações de prazos e evolução temporal dos projetos, sem usar número de commits como nota automática.
+- Retomar cosméticos avançados e melhorias da comunidade após validar os fluxos principais.

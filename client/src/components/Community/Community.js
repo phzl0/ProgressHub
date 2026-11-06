@@ -1,3 +1,4 @@
+import EnvironmentHub from '../Environments/EnvironmentHub';
 import HomePosts from './HomePosts';
 import {ChatDockProvider} from './ChatDock';
 import Mailbox from './Mailbox';
@@ -176,7 +177,7 @@ export default function Community() {
   const activeDays = stats?.commitDays?.length || 0;
   const subtitle = tab === 'achievements' ? 'Marcos permanentes. Cada conquista tem seu valor.' : tab === 'settings' ? 'A experiência do seu jeito.' : tab === 'account' ? 'Sua identidade conectada pelo GitHub.' : tab === 'privacy' ? 'Você escolhe como participa da comunidade.' : tab === 'information' ? 'Conheça os critérios e tire suas dúvidas.' : tab === 'goals' ? 'Projetos para construir. Metas no seu ritmo.' : tab === 'missions' ? 'Objetivos simples. Bônus que aceleram sua evolução.' : tab === 'me' ? 'Seu lugar na comunidade. Sua história de evolução.' : tab === 'seasons' ? 'Novas disputas. Uma carreira que continua.' : tab === 'profile' ? 'Conheça quem está construindo junto com você.' : tab === 'ranking' ? 'Encontre seu lugar entre quem constrói.' : tab === 'progress' ? 'Entenda seu ritmo. Evolua a cada contribuição.' : 'Mais uma contribuição. Mais perto do próximo nível.';
   const group = parentView(tab);
-  const showIntroduction = !['dashboard', 'ranking', 'missions', 'progress', 'goals', 'profile', 'me', 'community', 'seasons','mail'].includes(tab);
+  const showIntroduction = !['dashboard', 'ranking', 'missions', 'progress', 'goals', 'profile', 'me', 'community', 'seasons','mail','environments'].includes(tab);
   if(tab==='admin')return <div className="ql-game ql-site-shell"><ActionToasts/><AdminPanel connected={me?.connected}/></div>;
   return <SafetyProvider connected={me?.connected} viewerId={me?.githubId}><ChatDockProvider key={me?.githubId||'guest'} connected={me?.connected} ready={Boolean(me)}><div className="ql-game ql-site-shell"><ActionToasts />
     <a className="ql-skip-link" href="#community-main" onClick={event => { event.preventDefault(); document.getElementById('community-main')?.focus(); }}>Ir para o conteúdo</a>
@@ -190,6 +191,7 @@ export default function Community() {
         {me?.suspension&&<p role="status" className="ph-admin-warning">Sua participação está suspensa até {new Date(me.suspension.until).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})}. {me.suspension.reason} Você pode consultar o site e usar a Central de segurança.</p>}
         {error && <p role="alert" className="ql-error">{error}</p>}
         {loading && <p role="status" className="ql-muted">Carregando sua jornada e contribuições…</p>}
+        {tab === 'environments' && <EnvironmentHub connected={me?.connected} loading={loading}/>}
         {tab === 'dashboard' && <>
           <BrasiliaClock/>
           <div className="ql-dashboard-top">

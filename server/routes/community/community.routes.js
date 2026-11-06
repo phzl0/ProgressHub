@@ -35,6 +35,8 @@ router.use(async(req,res,next)=>{
   catch(e){res.status(e.status||503).json({error:e.status?e.message:'Não foi possível verificar sua conta.'});}
 });
 
+router.use('/environments', require('./environments.routes').createRouter());
+
 // Mutations are only accepted from the configured frontend (also prevents CSRF).
 function sameOrigin(req, res, next) {
   if (req.get('Origin') !== new URL(clientURL()).origin) return res.status(403).json({ error: 'Origem não autorizada.' });

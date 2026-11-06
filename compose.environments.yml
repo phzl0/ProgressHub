@@ -1,0 +1,45 @@
+# Independent lab: separate Compose project, named volume, database and host ports.
+# docker compose -p progresshub-environments --env-file .env.environments.local -f compose.environments.yml up -d --build
+services:
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes:
+      - environments_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand({ping:1})']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  server:
+    build: ./server
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3101:3001'
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      CLIENT: http://localhost:3100
+      GITHUB_CALLBACK_URL: http://localhost:3101/api/community/auth/callback
+      MONGODB_URI: mongodb://mongodb:27017/progresshub_environments_lab
+      MONGODB_DB: progresshub_environments_lab
+      COMMUNITY_WORKER_MODE: separate
+      SESSION_SECRET: ${SESSION_SECRET:?Execute scripts/init-environments-local.cjs}
+      GITHUB_TOKEN_KEY: ${GITHUB_TOKEN_KEY:?Execute scripts/init-environments-local.cjs}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      COMMUNITY_ADMIN_GITHUB_IDS: ${COMMUNITY_ADMIN_GITHUB_IDS:-}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+  client:
+    build: ./client
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3100:3000'
+    environment:
+      REACT_APP_PROD: http://localhost:3101/api
+    depends_on:
+      - server
+volumes:
+  environments_data:
