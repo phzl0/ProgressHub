@@ -1,0 +1,189 @@
+/* Brand tokens shared by public pages, staff tools, private rooms and portals. */
+:root {
+  color-scheme: dark;
+  --arena-bg: #101319;
+  --arena-surface: #191e29;
+  --arena-raised: #242b3a;
+  --arena-input: #121722;
+  --arena-border: #3b465b;
+  --arena-text: #f2f5fc;
+  --arena-muted: #b7c1d4;
+  --arena-lime: #a3f635;
+  --arena-violet: #8b5cf6;
+  --arena-violet-text: #cbb6ff;
+  --arena-gold: #fbbf24;
+  --arena-cyan: #66dcff;
+  --arena-danger: #ffb6c6;
+  --arena-ink: #142006;
+  --arena-lime-surface: #26351a;
+  --arena-violet-surface: #2b2147;
+  --arena-gold-surface: #342916;
+  --arena-danger-surface: #421e31;
+  --arena-focus: #a3f635;
+  --arena-gradient: linear-gradient(90deg, #a3f635, #69df85);
+}
+body { background: var(--arena-bg); }
+.ql-game, .ql-site-shell.ql-game, .ph-compact-dialog, .ph-chat-dock, .ph-inventory-dialog {
+  --ql-bg: var(--arena-bg);
+  --ql-panel: var(--arena-surface);
+  --ql-border: var(--arena-border);
+  --ql-green: var(--arena-lime);
+  --ql-purple: var(--arena-violet-text);
+  --ql-gold: var(--arena-gold);
+  --ql-blue: var(--arena-cyan);
+  --ql-muted: var(--arena-muted);
+  --ph-dashboard-muted: var(--arena-muted);
+  --ph-dashboard-skeleton: var(--arena-raised);
+  color: var(--arena-text);
+}
+.ql-site-shell.ql-game, .ql-game .ph-admin { background: var(--arena-bg); }
+.ql-site-shell .ql-site-header, .ql-site-shell .ql-site-footer, .ql-game .ph-admin-sidebar, .env-shell .env-sidebar, .env-shell .env-topbar {
+  background: var(--arena-input); border-color: var(--arena-border);
+}
+.ql-site-shell .ql-site-header, .env-shell .env-topbar { border-bottom-color: var(--arena-violet); }
+.ql-site-shell .ql-site-header .ql-horizontal-nav a[aria-current='page'],
+.ql-site-shell .ql-section-navigation a[aria-current='page'],
+.ql-game .ql-ranking-kind button[aria-pressed='true'],
+.ql-game .ql-mission-tabs button[aria-pressed='true'],
+.ql-game .ph-admin-sidebar button[aria-current],
+.ql-game .ph-admin-sidebar button.is-active,
+.env-shell .env-sidebar nav button[aria-current='page'] {
+  color: var(--arena-lime); background: var(--arena-lime-surface); border-color: var(--arena-lime);
+}
+.ql-site-shell .ql-panel:not(.ph-library-card):not(.ph-profile-skin),
+.ql-site-shell .ql-panel.ph-skin-essential:not(.ph-library-card),
+.ql-game .ph-post, .ql-game .ph-publisher, .ql-game .ph-admin-insight,
+.ql-game .ph-admin-detail, .ql-game .ph-mail-reader, .ql-game .ph-mail-empty,
+.ph-compact-dialog, .ph-chat-dock, .ph-inbox-panel, .ql-account-drawer, .ph-inventory-dialog {
+  background-color: var(--arena-surface); border-color: var(--arena-border); color: var(--arena-text);
+}
+.ql-game .ql-panel-head h2, .ql-game .ql-page-heading h1, .env-shell .env-page-heading h1 { color: var(--arena-text); }
+.ql-game .ql-panel-head .ql-eyebrow, .ql-game .ql-page-heading .ql-eyebrow, .ql-game .ql-footer-brand,
+.ql-game .ql-drawer-heading svg, .ql-game .ph-admin-header svg, .env-shell .env-brand > svg { color: var(--arena-lime); }
+.ql-game .ql-caption, .ql-game .ql-muted, .ql-game .ql-site-header .ql-horizontal-nav a:not([aria-current='page']),
+.ql-game .ql-community-footer a, .ql-game .ql-ranking-table th, .ql-game .ph-admin-data-note { color: var(--arena-muted); }
+.ql-site-shell .ql-button:not(.ql-button-secondary):not(:disabled),
+.ql-game .ql-chat-composer button[type='submit']:not(:disabled),
+.env-shell .env-card button[type='submit']:not(:disabled),
+.ph-environments-hub .env-card button:not(:disabled) {
+  background: var(--arena-lime); border-color: var(--arena-lime); color: var(--arena-ink);
+}
+.ql-site-shell .ql-button.ql-button-secondary, .ql-game .ql-icon-button, .env-shell .env-icon-button {
+  background-color: var(--arena-raised); border-color: var(--arena-border); color: var(--arena-text);
+}
+.ql-game .ql-button:hover:not(:disabled), .env-shell button:hover:not(:disabled), .ph-environments-hub button:hover:not(:disabled) { filter: brightness(1.1); }
+.ql-game :where(input:not([type='checkbox'],[type='radio'],[type='range'],[type='file']),textarea,select),
+.ph-compact-dialog :where(input:not([type='checkbox'],[type='radio'],[type='range'],[type='file']),textarea,select) {
+  background-color: var(--arena-input); border-color: var(--arena-border); color: var(--arena-text);
+}
+.ql-game :where(a,button,input,select,textarea,summary):focus-visible,
+.ph-compact-dialog :where(a,button,input,select,textarea,summary):focus-visible {
+  outline: 2px solid var(--arena-focus); outline-offset: 4px;
+}
+.ql-game .ql-xp-track { background: var(--arena-raised); }
+.ql-game .ql-xp-track > span { background: var(--arena-gradient); }
+.ql-game .ql-xp-total, .ql-game .ql-green, .ql-game .ql-mission-month-total > strong { color: var(--arena-lime); }
+.ql-game .ql-green-tag { background: var(--arena-lime-surface); color: var(--arena-lime); border-color: var(--arena-lime); }
+.ql-game .ql-purple-tag { background: var(--arena-violet-surface); color: var(--arena-violet-text); border-color: var(--arena-violet); }
+.ql-game .ql-gold-tag { background: var(--arena-gold-surface); color: var(--arena-gold); border-color: var(--arena-gold); }
+.ql-game .ql-tone-blue .ql-metric-icon { color: var(--arena-cyan); }
+.ql-game .ql-tone-green .ql-metric-icon { color: var(--arena-lime); }
+.ql-game .ql-tone-purple .ql-metric-icon { color: var(--arena-violet-text); }
+.ql-game .ql-tone-gold .ql-metric-icon { color: var(--arena-gold); }
+.ql-site-shell .ql-profile-card { border-color: var(--arena-lime); background-image: radial-gradient(ellipse at top right, #a3f63518, transparent 60%); }
+.ql-game .ql-mission-card.is-complete { border-color: var(--arena-lime); }
+.ql-game .ql-mission-card .ql-mission-xp, .ql-game .ql-milestone-reward { color: var(--arena-gold); }
+.ql-game .ql-mini-podium .ql-mini-place-1 { border-color: var(--arena-gold); }
+.ql-game .ql-mini-podium .ql-mini-place-2 { border-color: var(--arena-cyan); }
+.ql-game .ql-mini-podium .ql-mini-place-3 { border-color: var(--arena-violet); }
+.ql-game .ql-ranking-table tr:hover td { background-color: var(--arena-raised); }
+.ql-game .ql-ranking-table .ql-my-row { background-color: var(--arena-lime-surface); }
+.ql-game .ql-ranking-table .ql-you { background-color: var(--arena-lime); color: var(--arena-ink); }
+.ql-game .ql-error, .ql-game .ph-admin-warning, .ph-action-toast.is-error { background-color: var(--arena-danger-surface); border-color: var(--arena-danger); color: var(--arena-danger); }
+.ph-action-toast.is-success { background-color: var(--arena-lime-surface); border-color: var(--arena-lime); color: var(--arena-lime); }
+.ph-action-toast.is-pending { background-color: var(--arena-violet-surface); border-color: var(--arena-violet); color: var(--arena-violet-text); }
+
+.env-shell, .ph-environments-hub {
+  --env-bg: var(--arena-bg); --env-panel: var(--arena-surface); --env-line: var(--arena-border);
+  --env-text: var(--arena-text); --env-muted: var(--arena-muted); --env-accent: var(--arena-lime);
+  --env-field: var(--arena-input); --env-border-strong: var(--arena-violet);
+  --env-surface-hover: var(--arena-raised); --env-hover: var(--arena-raised); --env-skeleton: var(--arena-raised);
+  --env-positive: var(--arena-lime); --env-negative: var(--arena-danger);
+  --env-chart: var(--arena-lime); --env-chart-secondary: var(--arena-violet-text);
+}
+.env-shell button:not(:disabled), .ph-environments-hub button:not(:disabled) { background-color: var(--arena-lime); color: var(--arena-ink); }
+.env-shell :is(.env-sidebar-bottom,.env-pagination) button:not(:disabled),
+.env-shell :is(.env-compare-row,.env-icon-button):not(:disabled) { background-color: var(--arena-raised); color: var(--arena-text); border-color: var(--arena-border); }
+.env-shell .env-sidebar-bottom .env-logout:not(:disabled) { color: var(--arena-danger); }
+.env-shell :is(.env-link,.env-person,.env-list-link,.env-chart-bar[data-zero='true']):not(:disabled), .env-shell .env-sidebar nav button:not([aria-current]) { background-color: transparent; color: var(--arena-lime); }
+.env-shell .env-sidebar nav button:not([aria-current]) { color: var(--arena-muted); }
+.env-shell .env-header-popover button:not(:disabled) { background-color: var(--arena-surface); color: var(--arena-text); }
+.env-shell .env-header-popover button:hover:not(:disabled) { background-color: var(--arena-raised); }
+.env-shell .env-menu-backdrop:not(:disabled) { background: var(--env-overlay); }
+.env-shell .env-notice-count { background: var(--arena-gold); color: var(--arena-ink); }
+.env-shell .env-metric:nth-child(3) :is(strong, .env-metric-heading svg) { color: var(--arena-violet-text); }
+.env-shell .env-metric:nth-child(5) :is(strong, .env-metric-heading svg) { color: var(--arena-gold); }
+.env-shell .env-message.mine { background-color: var(--arena-violet-surface); border-color: var(--arena-violet); }
+.env-shell .env-submission, .env-shell .env-invite { background-color: var(--arena-input); border-color: var(--arena-violet); }
+.env-shell .env-error, .ph-environments-hub .env-error { background: var(--arena-danger-surface); color: var(--arena-danger); }
+.env-shell .env-notice { background: var(--arena-lime-surface); color: var(--arena-lime); }
+.env-shell :is(input,select,textarea), .ph-environments-hub input { background-color: var(--arena-input); border-color: var(--arena-border); }
+.env-shell .env-chart-bar:not([data-zero]):not(:disabled) { background: var(--arena-lime); }
+
+.arena-season { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 16px; padding: 24px; border: 1px solid var(--arena-violet); border-radius: 12px; background: linear-gradient(120deg,#31205a,var(--arena-surface) 78%); color: var(--arena-text); }
+.arena-season-emblem { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--arena-violet); color: var(--arena-violet-text); background: var(--arena-violet-surface); }
+.arena-season-title p { font-size: 12px; font-weight: 700; letter-spacing: .09em; color: var(--arena-violet-text); }
+.arena-season-title h2 { font-size: 24px; font-weight: 700; }
+.arena-season-title span, .arena-season-actions span { display: flex; gap: 8px; align-items: center; color: var(--arena-muted); font-size: 14px; }
+.arena-season-actions { display: grid; gap: 8px; justify-items: end; }
+.arena-season-actions span svg { color: var(--arena-gold); }
+.arena-next-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.arena-objective { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--arena-border); border-radius: 8px; background: var(--arena-input); }
+.arena-objective-top, .arena-objective-values { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--arena-muted); font-size: 14px; }
+.arena-objective-top svg { color: var(--arena-lime); }
+.arena-objective:nth-child(2) .arena-objective-top svg { color: var(--arena-violet-text); }
+.arena-objective h3 { font-size: 16px; font-weight: 600; color: var(--arena-text); }
+.arena-objective-values strong { color: var(--arena-gold); }
+.arena-next-skeleton { height: 120px; border-radius: 8px; background: var(--arena-raised); animation: ph-dashboard-pulse 1.6s ease-in-out infinite; }
+.arena-reward { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 16px; border: 1px solid var(--arena-lime); border-radius: 8px; color: var(--arena-lime); background: var(--arena-lime-surface); animation: arena-reward-in .3s ease-out both; }
+.arena-reward strong { font-size: 24px; font-weight: 800; }
+.arena-reward span { font-size: 14px; }
+@keyframes arena-reward-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.ql-game .arena-rarity-common { --arena-rarity: var(--arena-muted); }
+.ql-game .arena-rarity-rare { --arena-rarity: var(--arena-cyan); }
+.ql-game .arena-rarity-epic { --arena-rarity: var(--arena-violet-text); }
+.ql-game .arena-rarity-legendary { --arena-rarity: var(--arena-gold); }
+.ql-game .ql-milestone { background-color: var(--arena-surface); border-color: var(--arena-border); }
+.ql-game .ql-milestone.is-unlocked { border-color: var(--arena-rarity); }
+.ql-game .arena-rarity-badge { display: inline-flex; justify-self: start; width: fit-content; color: var(--arena-rarity); background: var(--arena-input); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+.ql-game .ql-milestone .ql-milestone-emblem { color: var(--arena-rarity); }
+.ql-game .ql-milestone-progress span { background: var(--arena-rarity); }
+@media(max-width:760px) {
+  .arena-season { grid-template-columns: auto minmax(0,1fr); padding: 16px; }
+  .arena-season-actions { grid-column: 1/-1; justify-items: start; }
+  .arena-next-grid { grid-template-columns: 1fr; }
+}
+@media(prefers-reduced-motion:reduce) { .arena-reward,.arena-next-skeleton { animation: none; } }
+.ql-game .arena-achievement-showcase > .ql-panel-head svg, .ql-game .arena-achievement-showcase li svg { color: var(--arena-gold); flex: none; }
+.arena-achievement-showcase ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(192px,100%),1fr)); gap: 16px; }
+.arena-achievement-showcase li { display: flex; align-items: center; gap: 8px; padding: 16px; border: 1px solid var(--arena-gold); border-radius: 8px; background: var(--arena-gold-surface); overflow-wrap: anywhere; }
+.arena-featured-picker { padding: 16px; border: 1px solid var(--arena-border); border-radius: 8px; }
+.arena-featured-picker legend { padding-inline: 8px; font-weight: 600; }
+.arena-featured-picker > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(192px,100%),1fr)); gap: 8px; max-height: 256px; overflow: auto; padding: 8px 4px 4px; }
+.arena-featured-picker label { display: flex; align-items: center; gap: 8px; color: var(--arena-text); font-size: 14px; }
+.arena-featured-picker input { accent-color: var(--arena-lime); flex: none; }
+.ql-game .ql-mini-place-1 .ql-mini-podium-step { color: var(--arena-gold); background: var(--arena-gold-surface); }
+.ql-game .ql-mini-place-2 .ql-mini-podium-step { color: var(--arena-cyan); background: var(--arena-input); }
+.ql-game .ql-mini-place-3 .ql-mini-podium-step { color: var(--arena-violet-text); background: var(--arena-violet-surface); }
+.ql-site-shell .ql-banner-emerald { background: radial-gradient(ellipse at right,#3d591e,var(--arena-input) 74%); border-color: var(--arena-lime); }
+.ql-site-shell .ql-banner-violet { background: radial-gradient(ellipse at right,#473177,var(--arena-input) 74%); border-color: var(--arena-violet); }
+.ql-site-shell .ql-banner-amber { background: radial-gradient(ellipse at right,#594118,var(--arena-input) 74%); border-color: var(--arena-gold); }
+.ql-game .ql-mini-place-1 { --podium-accent: var(--arena-gold); }
+.ql-game .ql-mini-place-2 { --podium-accent: var(--arena-cyan); }
+.ql-game .ql-mini-place-3 { --podium-accent: var(--arena-violet-text); }
+.ql-game .ql-mini-podium .ql-mini-podium-player { background: var(--arena-surface); border-color: var(--podium-accent); }
+.ql-game .ql-mini-podium .ql-mini-podium-step { background-image: none; border-color: var(--podium-accent); }
+.ql-game .ql-profile-level, .ql-game .ql-level-chip { color: var(--arena-lime); border-color: var(--arena-lime); background: var(--arena-lime-surface); }
+.ql-game .ph-feed-filter, .ql-game .ph-mail-list, .ql-game .ph-admin-metrics > *, .ql-game .ql-chat-message:not([class*='ph-chat-skin-']) { background-color: var(--arena-surface); border-color: var(--arena-border); }
+.ql-game .ql-chat-message.mine:not([class*='ph-chat-skin-']) { background-color: var(--arena-violet-surface); border-color: var(--arena-violet); }
+.ql-game .ph-profile-collection :is(a,button)[aria-pressed='true'], .ql-game .ph-feed-filter button[aria-pressed='true'] { color: var(--arena-lime); border-color: var(--arena-lime); background-color: var(--arena-lime-surface); }

@@ -3,8 +3,8 @@
   "short_name": "Progress Hub",
   "start_url": "/community",
   "display": "standalone",
-  "background_color": "#101815",
-  "theme_color": "#101815",
+  "background_color": "#101319",
+  "theme_color": "#101319",
   "icons": [
     {
       "src": "/progress-hub.svg?v=winged",

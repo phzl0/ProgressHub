@@ -9,7 +9,7 @@ const { periodFor } = require('../../services/github/scoring');
 const { tokenKey, encryptToken, githubClient } = require('../../services/github/client');
 const { readMissions, claimMission } = require('../../services/missions/store');
 const { careerFor, syncSeason, seasonHistory } = require('../../services/github/league');
-const { validateProfile, profileSettings } = require('../../services/github/profile-settings');
+const { validateProfile, validateFeaturedAchievements, profileSettings } = require('../../services/github/profile-settings');
 const { weeklySummary } = require('../../services/community/engagement');
 const { readProjectGoal, createProjectGoal, updateProjectGoal } = require('../../services/community/project-goals');
 const { basicInventoryFor, appearanceFor, inventoryFor, claimWelcome, validateOwnedAppearance } = require('../../services/community/cosmetics');
@@ -211,6 +211,13 @@ router.post('/profile', authenticateToken, sameOrigin, async (req, res) => {
   try {
     const profile = validateProfile(req.body);
     const db = await connectToDatabase();
+    if (profile.featuredAchievements?.length) {
+      const career = await careerFor(db, req.user, false);
+      validateFeaturedAchievements(profile.featuredAchievements, career.achievements || []);
+    }
+    if (profile.featuredAchievements === undefined && Array.isArray(req.user.communityProfile?.featuredAchievements)) {
+      profile.featuredAchievements = req.user.communityProfile.featuredAchievements;
+    }
     const bannerChanged = profile.banner !== (req.user.communityProfile?.banner || '');
     await db.collection('users').updateOne({ _id: req.user._id }, { $set: { communityProfile: profile, ...(bannerChanged ? { 'communityAppearance.cover': 'custom' } : {}) } });
     const fresh = await db.collection('users').findOne({ _id: req.user._id }, { projection: { communityAppearance: 1 } });

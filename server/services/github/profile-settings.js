@@ -2,6 +2,12 @@ const { boundedText } = require('../community/text-limits');
 const { repositoryURL } = require('./repository-url');
 const MAX_BANNER_BYTES = 300 * 1024;
 function invalid(message) { const error = new Error(message); error.status = 400; throw error; }
+function validateFeaturedAchievements(names, earned) {
+  if (!Array.isArray(names) || names.length > 3 || names.some(name => typeof name !== 'string' || !name.trim() || name.length > 120) || new Set(names).size !== names.length)
+    invalid('Escolha até três conquistas diferentes.');
+  if (earned && names.some(name => !earned.includes(name))) invalid('Destaque somente conquistas desbloqueadas na sua conta.');
+  return names;
+}
 function validateProfile(input, legacy = false) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) invalid('Perfil inválido.');
   const { bio = '', links = [], banner = '', projects = [] } = input;
@@ -28,7 +34,7 @@ function validateProfile(input, legacy = false) {
         typeof project.url !== 'string' || project.url.length > 500) invalid('Confira nome, descrição, ícone e link do projeto.');
     return { name: project.name.trim(), description: legacy ? project.description.trim() : boundedText(project.description,180,8,true), icon: project.icon, url: repositoryURL(project.url) };
   });
-  return { bio: legacy ? bio.trim() : boundedText(bio,300,8,true), links: cleanLinks, banner, projects: cleanProjects };
+  return { bio: legacy ? bio.trim() : boundedText(bio,300,8,true), links: cleanLinks, banner, projects: cleanProjects, ...(input.featuredAchievements !== undefined ? { featuredAchievements: validateFeaturedAchievements(input.featuredAchievements) } : {}) };
 }
 function profileSettings(user) {
   // Explicit allowlist for persisted custom fields.
@@ -39,4 +45,4 @@ function profileSettings(user) {
   }
   catch (_) { return { bio: '', links: [], banner: '', projects: [] }; }
 }
-module.exports = { validateProfile, profileSettings };
+module.exports = { validateProfile, validateFeaturedAchievements, profileSettings };

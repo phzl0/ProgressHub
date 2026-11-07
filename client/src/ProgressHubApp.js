@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './styles/progress-hub-base.css';
 import Community from './components/Community/Community';
 import EnvironmentWorkspace from './components/Environments/EnvironmentWorkspace';
+import './styles/arena-theme.css';
 // Original task/Google/AI screens stay in source; the public entry is Progress Hub.
 export default function ProgressHubApp() {
   const [hash, setHash] = useState(window.location.hash);

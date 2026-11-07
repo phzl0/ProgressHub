@@ -1,6 +1,6 @@
 # Design do Progress Hub
 
-O dashboard público e o painel privado de Ambientes compartilham a escala de tipografia e espaçamento. Os estilos estão em `dashboard-design.css` e `environments.css`. O projeto não tem `@/components/ui`; use os componentes existentes antes de introduzir outra biblioteca. Ícones: `lucide-react`.
+O dashboard público e o painel privado de Ambientes compartilham a escala de tipografia e espaçamento. Os estilos de estrutura estão em `dashboard-design.css` e `environments.css`; `arena-theme.css` define a identidade visual compartilhada. O projeto não tem `@/components/ui`; use os componentes existentes antes de introduzir outra biblioteca. Ícones: `lucide-react`.
 
 - **Espaçamento:** escala de 8 px para padding, margem e gap; 4 px para microajustes de ícones e badges.
 - **Tipografia:** títulos de página entre 24 e 30 px em negrito; títulos de seção de 16 a 18 px semibold; textos de apoio de 14 px; KPIs de 30 a 36 px com números tabulares.
@@ -10,6 +10,22 @@ O dashboard público e o painel privado de Ambientes compartilham a escala de ti
 - **Tabelas:** cabeçalhos curtos em caixa alta, números à direita, status centralizado, destaque sutil de linha e paginação. No celular, limite a rolagem horizontal à tabela.
 - **Gráficos:** use uma paleta curta, unidades compactas e tooltips no mouse e no foco do teclado.
 - **Estados:** preserve o espaço do conteúdo com skeletons, indique uma ação nos estados vazios e ofereça nova tentativa ao falhar o carregamento.
+
+## Identidade Arena
+
+| Token | Cor | Uso |
+| --- | --- | --- |
+| `--arena-bg` | `#101319` | Fundo grafite de toda a aplicação |
+| `--arena-lime` | `#A3F635` | Ações principais, progresso, foco e seleção |
+| `--arena-violet` | `#8B5CF6` | Temporadas, bordas e destaques de coleção |
+| `--arena-gold` | `#FBBF24` | XP de recompensa, conquistas lendárias e primeiro lugar |
+| `--arena-cyan` | `#66DCFF` | Destaques informativos, conquistas raras e segundo lugar |
+
+A paleta cobre a página inicial, o ranking, os perfis, o feed, o chat, a administração e os Ambientes privados. Em superfícies escuras, use a versão clara do violeta para texto. Botões lima usam texto escuro. As personalizações de perfil e inventário continuam disponíveis.
+
+- **Página inicial e ranking:** o banner usa o período retornado pelo servidor; o encerramento é calculado em UTC. Os próximos objetivos mostram uma missão ativa e a conquista pendente mais próxima.
+- **Missões:** o aviso de XP aparece quando o servidor confirma o crédito. As regras de pontuação não mudaram.
+- **Conquistas:** os rótulos Comum, Rara, Épica e Lendária representam uma classificação visual por categoria e valor de XP. Em **Meu perfil → Editar perfil**, selecione até três conquistas já desbloqueadas para destacar.
 
 ## Acompanhamento em Ambientes
 

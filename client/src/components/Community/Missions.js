@@ -28,6 +28,12 @@ export default function Missions({ connected, revision, onClaimed }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [claiming, setClaiming] = useState(null);
+  const [reward, setReward] = useState(null);
+  useEffect(() => {
+    if (!reward) return;
+    const timer = setTimeout(() => setReward(null), 4500);
+    return () => clearTimeout(timer);
+  }, [reward]);
   const requestEpoch = useRef(0);
   const claimingRef = useRef(false);
   useEffect(() => {
@@ -61,6 +67,8 @@ export default function Missions({ connected, revision, onClaimed }) {
       const value = await mutationRequest(`${API}/missions/claim`, { method: 'POST', credentials: 'include',
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ missionId: mission.id, periodKey: mission.periodKey }) });
       setData(value);
+      const confirmed = value.recentRewards?.find(item => item.missionId === mission.id && item.periodKey === mission.periodKey);
+      if (Number.isFinite(confirmed?.xp) && confirmed.xp > 0) setReward({ key, xp: confirmed.xp });
       if (onClaimed) await onClaimed();
     } catch (err) { setError(err.message); }
     finally { claimingRef.current = false; setClaiming(null); }
@@ -83,6 +91,7 @@ export default function Missions({ connected, revision, onClaimed }) {
     </section>; }
   return <div className="ql-missions">
     <CommunityChallenge revision={revision} />
+    {reward && <div key={reward.key} role="status" className="arena-reward"><Zap size={20} aria-hidden="true" /><strong>+{reward.xp.toLocaleString('pt-BR')} XP</strong><span>Recompensa confirmada</span></div>}
     <section className="ql-panel ql-mission-month-total"><h2>XP acumulado das missões deste mês</h2><strong><Zap size={17} />{data ? `${earned.toLocaleString('pt-BR')} XP` : '…'}</strong></section>
     <div className="ql-mission-tabs" role="group" aria-label="Frequência das missões">{Object.entries(labels).map(([id, label]) => <button key={id} aria-pressed={kind === id} className={kind === id ? 'is-active' : ''} onClick={() => setKind(id)}>{label}<span>{data?.missions?.filter((mission) => mission.kind === id && !mission.previousPeriod && mission.awarded).length || 0}/5</span></button>)}</div>
     {error && <p className="ql-error" role="alert">{error}</p>}{!data && !error && <p className="ql-muted" role="status">Carregando seus objetivos…</p>}

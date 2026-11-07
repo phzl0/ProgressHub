@@ -227,6 +227,8 @@ Consulte [o guia completo de ambientes privados](docs/PRIVATE_ENVIRONMENTS.md) p
 
 Consulte [Design do Progress Hub](docs/UI_DESIGN_SYSTEM.md) para regras de interface e interpretação dos gráficos.
 
+A identidade Arena usa uma paleta forte em todas as áreas. A tela inicial destaca os próximos objetivos, o ranking mostra a temporada vigente, e cada usuário pode exibir até três conquistas desbloqueadas no perfil.
+
 ## Ideias a desenvolver
 
 - Evoluir ambientes privados para professores/equipes com rubricas de avaliação, exportação de relatórios e equipes por atividade.
@@ -234,4 +236,5 @@ Consulte [Design do Progress Hub](docs/UI_DESIGN_SYSTEM.md) para regras de inter
 - Registrar entregas por commit/PR, histórico de avaliações e trilha de auditoria.
 - Desenvolver recuperação da senha do ambiente, arquivamento, retenção e exclusão completa de dados.
 - Criar notificações de prazos e evolução temporal dos projetos, sem usar número de commits como nota automática.
+- Explorar desafios cooperativos por turma e retrospectivas de temporada com marcos pessoais.
 - Retomar cosméticos avançados e melhorias da comunidade após validar os fluxos principais.
