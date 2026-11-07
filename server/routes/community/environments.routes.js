@@ -6,10 +6,11 @@ const { communityRateKey } = require('../../config/production');
 const { githubClient, decryptToken } = require('../../services/github/client');
 const service = require('../../services/community/environments');
 const githubService = require('../../services/community/environment-github');
+const { demoGithub } = require('../../services/community/local-demo-github');
 
 function createRouter({
   database = connectToDatabase,
-  github = (user) => githubClient(decryptToken(user.githubToken))
+  github = (user) => user.localTestAccount ? demoGithub(user) : githubClient(decryptToken(user.githubToken))
 } = {}) {
   const router = express.Router();
   router.use(authenticateToken, (req, res, next) =>

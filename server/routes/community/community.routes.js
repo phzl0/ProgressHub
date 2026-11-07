@@ -171,7 +171,7 @@ router.get('/me', authenticateToken, async (req, res) => {
     // Analytics must not prevent an otherwise valid profile response.
     await require('../../services/community/admin-analytics').recordVisit(db,req.user)
       .catch(() => console.warn('Community visit recording unavailable.'));
-    res.json({ connected: Boolean(req.user.githubId), githubId: req.user.githubId, login: req.user.githubLogin,
+    res.json({ connected: Boolean(req.user.githubId), localTestAccount: Boolean(req.user.localTestAccount), githubId: req.user.githubId, login: req.user.githubLogin,
       adminRole: require('../../services/community/permissions').roleFor(req.user), suspension: require('../../services/community/permissions').suspensionFor(req.user), name: req.user.name, picture: req.user.picture, optedIn: Boolean(req.user.communityOptIn),
       profile: profileSettings(req.user), appearance: appearanceFor(req.user), stats, position, career, backgroundSyncError: req.user.backgroundSyncError || null });
   } catch (_) { res.status(500).json({ error: 'Não foi possível carregar o perfil.' }); }

@@ -69,7 +69,7 @@ export default function EnvironmentWorkspace({ id }) {
     )
       .then(async (r) => {
         if (!r.ok)
-          throw new Error('Entre com GitHub pela interface principal.');
+          throw new Error('Entre pela aba Ambientes na interface principal.');
         setMe(await r.json());
         return load(controller.signal);
       })
@@ -265,7 +265,7 @@ export default function EnvironmentWorkspace({ id }) {
             {owner ? 'Painel do responsável' : 'Espaço do participante'}
           </span>
           <span className="env-muted">
-            {me?.login || 'Verificando sessão…'}
+            {me?.localTestAccount ? `${me.login} · Teste local` : me?.login || 'Verificando sessão…'}
           </span>
         </header>
         <main className="env-main">
@@ -601,7 +601,7 @@ export default function EnvironmentWorkspace({ id }) {
                         }
                       }}
                     >
-                      Buscar meus repositórios públicos
+                      {me?.localTestAccount ? 'Buscar repositório de teste' : 'Buscar meus repositórios públicos'}
                     </button>
                     {repositories?.limited && (
                       <p className="env-muted">

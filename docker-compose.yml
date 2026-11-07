@@ -32,6 +32,7 @@ services:
       - "127.0.0.1:3001:3001"
     environment:
       - NODE_ENV=development
+      - LOCAL_TEST_LOGIN=${LOCAL_TEST_LOGIN:-1}
       - MONGODB_URI=${MONGODB_URI}
       - CLIENT=${CLIENT}
       - EMAIL_USER=${EMAIL_USER}

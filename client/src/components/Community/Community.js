@@ -97,7 +97,7 @@ export default function Community() {
         const user = await request('/me');
         if (mounted) { setMe(user); setSyncWarning(user.backgroundSyncError || ''); setError(previous => previous.startsWith('Muitas consultas') ? '' : previous); }
         // Refresh while visible; no unattended server scheduling yet.
-        if (!workerActive && user.connected && (!user.stats || Date.now() - new Date(user.stats.syncedAt).getTime() >= 600000)) {
+        if (!workerActive && user.connected && !user.localTestAccount && (!user.stats || Date.now() - new Date(user.stats.syncedAt).getTime() >= 600000)) {
           try {
             await request('/sync', {});
             const profile = await request('/me');

@@ -73,7 +73,11 @@ sudo docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/work" -
 
 O arquivo `.env.environments.local` é privado e ignorado pelo Git. O gerador cria novas chaves locais e nunca copia uma URI de produção. Se já existir, não substitui nada.
 
-**Login local:** crie um OAuth App GitHub separado para este laboratório em Settings → Developer settings → OAuth Apps. Não edite o aplicativo que atende ao site público:
+**Login de teste, sem GitHub:** abra **Ambientes** e use **Criar conta de teste**. Escolha um usuário (`professor` ou `aluno`, por exemplo) e uma senha de teste de pelo menos oito caracteres. Para testar os dois papéis ao mesmo tempo, use uma janela normal e outra anônima. A senha de gestão do ambiente continua separada da senha da conta. Na aba Projetos, busque o repositório fictício para testar vínculos e indicadores, sem consultar o GitHub. Convites, chat e entregas usam o banco local.
+
+O Compose local habilita esse modo. Ele exige `NODE_ENV=development`, `LOCAL_TEST_LOGIN=1`, interface em loopback e MongoDB local. Em produção ou com Atlas, a API não oferece esse login e recusa sessões de contas de teste. Defina `LOCAL_TEST_LOGIN=0` no `.env.test` para desativá-lo no Compose padrão.
+
+**Opcional, para testar GitHub real:** crie um OAuth App GitHub separado para este laboratório em Settings → Developer settings → OAuth Apps. Não edite o aplicativo que atende ao site público:
 
 | Campo | Valor |
 | --- | --- |
@@ -118,7 +122,7 @@ Não use `down -v` se deseja preservar o laboratório. Windows: use Docker Deskt
 7. Revogue convite, remova participante, troque senha e teste bloqueios. Remoção preserva entregas anteriores.
 8. Atualize a página, use tela de celular, abra/recolha menu e volte ao Progress Hub pelo canto inferior esquerdo.
 
-Os testes automatizados usam MongoDB temporário `environments_test_*` e identidades/respostas GitHub sintéticas. Testam autorização, isolamento, senha, convites, entregas, versões, GitHub, chat, CSRF, sessão HTTP e interface. A validação real do OAuth local exige o app local acima e contas reais; não existe bypass de login adicionado à aplicação.
+Os testes automatizados usam MongoDB temporário `environments_test_*` e identidades/respostas GitHub sintéticas. Testam autorização, isolamento, senha, convites, entregas, versões, GitHub, chat, CSRF, sessão HTTP e interface. A validação real do OAuth local exige o app local acima e contas reais; o login de teste usa credenciais locais e não funciona em produção.
 
 Validação desta entrega: **137 testes de backend aprovados com MongoDB local, sem testes ignorados; 323 testes de interface aprovados; teste do gerador local aprovado; build Vite aprovado.** Verificação no Chromium com duas sessões sintéticas percorreu criação, convite, projeto, entrega, avaliação, recarregamento, chat, isolamento, menu mobile e retorno à comunidade. A tela mobile de 390 px foi verificada sem transbordamento do conteúdo. O GitHub foi simulado nesses testes para não depender de credenciais reais nem consultar a produção.
 

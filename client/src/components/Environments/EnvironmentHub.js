@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { LockKeyhole, Plus, ArrowUpRight, Users } from 'lucide-react';
 import { environmentRequest } from './api';
 import './environments.css';
+import LocalTestLogin from './LocalTestLogin';
 
 export default function EnvironmentHub({ connected, loading }) {
   const [environments, setEnvironments] = useState([]);
@@ -57,6 +58,8 @@ export default function EnvironmentHub({ connected, loading }) {
       {loading ? (
         <p role="status">Carregando sessão…</p>
       ) : !connected ? (
+        <>
+        <LocalTestLogin />
         <p>
           Entre com GitHub para criar um ambiente ou aceitar um convite.{' '}
           <a
@@ -65,6 +68,7 @@ export default function EnvironmentHub({ connected, loading }) {
             Entrar com GitHub
           </a>
         </p>
+        </>
       ) : (
         <>
           {error && (
@@ -106,7 +110,7 @@ export default function EnvironmentHub({ connected, loading }) {
                 />
               </label>
               <p className="env-muted">
-                A senha é adicional ao GitHub. Somente sua conta terá acesso à
+                A senha é adicional ao login. Somente sua conta terá acesso à
                 gestão. Convide alunos sem compartilhar essa senha.
               </p>
               <button disabled={busy}>Criar e acessar</button>

@@ -1,4 +1,5 @@
 const router = require('express').Router();
+router.use('/auth/local-test', require('./local-test-auth').createLocalTestRouter({ database: require('../db').connectToDatabase }));
 router.use('/community', require('./community/community.routes'));
 router.post('/auth/logout', (req, res, next) => {
   const origin = process.env.CLIENT || 'http://localhost:3000';

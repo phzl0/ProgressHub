@@ -71,7 +71,9 @@ async function refresh(db, user, id, body, session, github) {
     .toArray();
   try {
     if (!target || !projects.length)
-      fail(400, 'Vincule um projeto público antes de atualizar.');
+      fail(400, 'Vincule um projeto antes de atualizar.');
+    if (Boolean(user.localTestAccount) !== Boolean(target.localTestAccount))
+      fail(400, 'Contas locais só sincronizam dados simulados de outras contas locais.');
     const from = new Date(Date.now() - days * 86400000).toISOString();
     const to = new Date().toISOString();
     const { data } = await github.post('/graphql', {
