@@ -1,0 +1,24 @@
+/* Shared rhythm and type scale for the public dashboard and progress views. */
+.ql-site-shell {
+  --ph-space-1: 8px;
+  --ph-space-2: 16px;
+  --ph-space-3: 24px;
+  --ph-space-4: 32px;
+  --ph-dashboard-muted: #a7bbad;
+  --ph-dashboard-skeleton: #26362c;
+}
+.ql-site-shell .ql-main { max-width: 1280px; margin-inline: auto; padding: var(--ph-space-3) var(--ph-space-4); gap: var(--ph-space-3); }
+.ql-site-shell .ql-page-heading { gap: var(--ph-space-2); }
+.ql-site-shell .ql-page-heading h1 { font-size: clamp(24px,3vw,30px); font-weight: 700; margin-bottom: var(--ph-space-1); }
+.ql-site-shell .ql-page-heading .ql-muted { font-size: 14px; font-weight: 500; color: var(--ph-dashboard-muted); }
+.ql-site-shell .ql-dashboard-top,.ql-site-shell .ql-metrics { gap: var(--ph-space-2); }
+.ql-site-shell .ql-metric { padding: var(--ph-space-2); display: grid; align-content: start; gap: var(--ph-space-1); grid-template-columns: minmax(0,1fr) auto; }
+.ql-site-shell .ql-metric p { grid-column: 1; grid-row: 1; font-size: 14px; font-weight: 500; color: var(--ph-dashboard-muted); margin: 0; min-height: 0; }
+.ql-site-shell .ql-metric-icon { grid-column: 2; grid-row: 1; margin: 0; align-self: start; }
+.ql-site-shell .ql-metric > strong { grid-column: 1/-1; grid-row: 2; font-size: clamp(30px,3vw,36px); font-weight: 800; font-variant-numeric: tabular-nums; margin: 0; }
+.ql-site-shell .ql-metric > small { grid-column: 1/-1; color: var(--ph-dashboard-muted); margin: 0; font-size: 12px; }
+.ql-site-shell .ql-metric-comparison { display: flex; align-items: center; gap: 4px; }
+.ql-site-shell .ql-metric-loading { width: 72px; height: 40px; display: block; border-radius: 8px; background: var(--ph-dashboard-skeleton); animation: ph-dashboard-pulse 1.6s ease-in-out infinite; }
+@keyframes ph-dashboard-pulse { 50% { opacity: .45; } }
+@media(max-width:760px) { .ql-site-shell .ql-main { padding: var(--ph-space-3) var(--ph-space-2); } }
+@media(prefers-reduced-motion:reduce) { .ql-site-shell .ql-metric-loading { animation: none; } }

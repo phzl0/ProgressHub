@@ -225,6 +225,8 @@ Para testar sem OAuth, abra **Ambientes → Login de teste local**. O Compose lo
 
 Consulte [o guia completo de ambientes privados](docs/PRIVATE_ENVIRONMENTS.md) para instalação Docker, OAuth local separado, permissões, dados coletados, testes e limitações.
 
+Consulte [Design do Progress Hub](docs/UI_DESIGN_SYSTEM.md) para regras de interface e interpretação dos gráficos.
+
 ## Ideias a desenvolver
 
 - Evoluir ambientes privados para professores/equipes com rubricas de avaliação, exportação de relatórios e equipes por atividade.

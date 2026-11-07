@@ -80,7 +80,15 @@ test('local accounts establish independent sessions and exercise classroom featu
     assert.equal(repositories[0].fullName, 'teste-local-aluno/projeto-demo');
     assert.equal((await request(`${environments}/${id}/projects`, { cookie: student, body: { name: 'Projeto Demo', repository: repositories[0].fullName } })).status, 200);
     assert.equal((await request(`${environments}/${id}/refresh`, { cookie: teacher, body: { githubId: studentMe.githubId, days: 30 } })).status, 200);
-    assert.equal((await db.collection('learningSnapshots').findOne({ environmentId: id, githubId: studentMe.githubId })).commits, 6);
+    const snapshots = db.collection('learningSnapshots');
+    const snapshotQuery = { environmentId: id, githubId: studentMe.githubId, days: 30 };
+    const snapshot = await snapshots.findOne(snapshotQuery);
+    assert.equal(snapshot.commits, 6);
+    assert.equal(snapshot.commitsByDay.reduce((total, row) => total + row.count, 0), 6);
+    assert.equal(snapshot.previous, null);
+    await snapshots.updateOne(snapshotQuery, { $set: { nextRefreshAt: new Date(0) } });
+    assert.equal((await request(`${environments}/${id}/refresh`, { cookie: teacher, body: { githubId: studentMe.githubId, days: 30 } })).status, 200);
+    assert.equal((await snapshots.findOne(snapshotQuery)).previous.commits, 6);
     assert.equal((await request('/auth/logout', { body: {}, cookie: teacher })).status, 200);
     assert.equal((await request('/community/me', { cookie: teacher })).status, 401);
   } finally {

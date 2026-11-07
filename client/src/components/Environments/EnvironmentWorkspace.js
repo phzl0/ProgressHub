@@ -8,10 +8,13 @@ import {
   Settings,
   ArrowLeft,
   LockKeyhole,
-  Menu,
+  X, LogOut, DoorOpen, GitCommitHorizontal, GitPullRequest, CircleDot,
   RefreshCw
 } from 'lucide-react';
 import { environmentRequest, formatDate } from './api';
+import { MetricCards, LoadState, EmptyState, comparison } from './DashboardPrimitives';
+import { CommitHistory, ParticipantComparison, Pagination } from './ActivityCharts';
+import WorkspaceHeader from './WorkspaceHeader';
 import CompactDialog from '../Community/CompactDialog';
 import PublicProfile from '../Community/PublicProfile';
 import { SafetyProvider } from '../Community/SafetyContext';
@@ -44,6 +47,9 @@ export default function EnvironmentWorkspace({ id }) {
     [older, setOlder] = useState(false);
   const [reviewing, setReviewing] = useState(null),
     [memberDetails, setMemberDetails] = useState(null);
+  const [retry, setRetry] = useState(0), [memberPage, setMemberPage] = useState(1);
+  const [focusItem, setFocusItem] = useState(null);
+  const scrollArea = useRef(null);
   const epoch = useRef(0),
     readingHistory = useRef(false);
   const load = useCallback(
@@ -80,8 +86,30 @@ export default function EnvironmentWorkspace({ id }) {
       epoch.current += 1;
       controller.abort();
     };
-  }, [load]);
+  }, [load, retry]);
   const owner = data?.role === 'owner';
+  useEffect(() => {
+    scrollArea.current?.scrollTo?.(0, 0);
+    if (focusItem) document.getElementById(`env-item-${focusItem}`)?.scrollIntoView?.({ block: 'start' });
+  }, [tab, focusItem]);
+  useEffect(() => {
+    if (!menu) return;
+    function close(event) { if (event.key === 'Escape') setMenu(false); }
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [menu]);
+  function navigate(next, itemId = null) {
+    setTab(next); setFocusItem(itemId); setMenu(false); setNotice('');
+  }
+  async function logout() {
+    setBusy(true); setError('');
+    try {
+      const response = await fetch(`${process.env.REACT_APP_PROD || 'http://localhost:3001/api'}/auth/logout`, { method: 'POST', credentials: 'include' });
+      if (!response.ok) throw new Error('Não foi possível sair da conta. Tente novamente.');
+      window.location.replace('/community#environments');
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  }
   useEffect(() => {
     if (tab !== 'chat' || !data || data.locked) return;
     const controller = new AbortController();
@@ -192,9 +220,20 @@ export default function EnvironmentWorkspace({ id }) {
           : Number(!data.submissions.some((s) => s.activityId === task._id))),
       0
     ) || 0;
+  const memberPages = Math.max(1, Math.ceil((data?.members?.length || 0) / 10));
+  const currentMemberPage = Math.min(memberPage, memberPages);
+  const metrics = [
+    { label: 'Participantes', value: data?.members?.length, icon: Users },
+    { label: 'Commits observados', value: mySnapshots.length ? sum('commits') : null, icon: GitCommitHorizontal, change: comparison(mySnapshots, 'commits') },
+    { label: 'PRs criados', value: mySnapshots.length ? sum('pullRequests') : null, icon: GitPullRequest, change: comparison(mySnapshots, 'pullRequests') },
+    { label: 'Issues criadas', value: mySnapshots.length ? sum('issues') : null, icon: CircleDot, change: comparison(mySnapshots, 'issues') },
+    { label: 'Entregas pendentes', value: pending, icon: ListChecks }
+  ];
   return (
     <div className="env-shell ql-game">
+      {menu && <button type="button" className="env-menu-backdrop" aria-label="Fechar menu do ambiente" onClick={() => setMenu(false)} />}
       <aside className={`env-sidebar${menu ? ' is-open' : ''}`}>
+        <button type="button" className="env-menu env-sidebar-close env-icon-button" aria-label="Recolher menu" onClick={() => setMenu(false)}><X size={20}/></button>
         <a className="env-brand" href="#environments">
           <LockKeyhole size={22} />
           <span>
@@ -203,6 +242,7 @@ export default function EnvironmentWorkspace({ id }) {
         </a>
         <div className="env-room-name">
           {data?.environment.name || 'Meu ambiente'}
+          {data && <small className="env-muted env-role">{owner ? 'Responsável' : 'Participante'}{me?.localTestAccount ? ' · Teste local' : ''}</small>}
         </div>
         <nav aria-label="Navegação do ambiente">
           {tabs
@@ -211,11 +251,7 @@ export default function EnvironmentWorkspace({ id }) {
               <button
                 key={key}
                 aria-current={tab === key ? 'page' : undefined}
-                onClick={() => {
-                  setTab(key);
-                  setMenu(false);
-                  setNotice('');
-                }}
+                onClick={() => navigate(key)}
               >
                 <Icon size={18} />
                 {label}
@@ -243,33 +279,22 @@ export default function EnvironmentWorkspace({ id }) {
                   })
                 }
               >
-                Sair deste ambiente
+                <DoorOpen size={16} /> Sair deste ambiente
               </button>
             ))}
+          {me && <button type="button" className="env-logout" disabled={busy} onClick={() => setConfirm({ title: 'Sair da conta?', text: 'Sua sessão será encerrada. Você continuará membro do ambiente.', run: logout })}><LogOut size={16}/> Sair da conta</button>}
           <a href="#home">
             <ArrowLeft size={16} /> Voltar ao Progress Hub
           </a>
         </div>
       </aside>
-      <div className="env-content">
-        <header className="env-topbar">
-          <button
-            className="env-menu"
-            aria-label="Abrir menu do ambiente"
-            aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
-          >
-            <Menu />
-          </button>
-          <span>
-            {owner ? 'Painel do responsável' : 'Espaço do participante'}
-          </span>
-          <span className="env-muted">
-            {me?.localTestAccount ? `${me.login} · Teste local` : me?.login || 'Verificando sessão…'}
-          </span>
-        </header>
+      <div className="env-content" inert={menu ? '' : undefined}>
+        <WorkspaceHeader data={data} me={me} menu={menu} onMenu={() => setMenu(!menu)}
+          onFind={result => result.type === 'members' ? setMemberDetails(result.item) : navigate(result.type, result.id)}
+          onProfile={() => setProfile(me?.githubId)} onActivities={itemId => navigate('activities', itemId)} />
+        <div className="env-scroll-area" ref={scrollArea}>
         <main className="env-main">
-          {error && (
+          {error && data && (
             <p className="env-error" role="alert">
               {error}
             </p>
@@ -280,14 +305,7 @@ export default function EnvironmentWorkspace({ id }) {
             </p>
           )}
           {!data ? (
-            <div className="env-card">
-              <p role="status">
-                {error
-                  ? 'Não foi possível abrir o ambiente.'
-                  : 'Carregando seu ambiente…'}
-              </p>
-              <a href="#environments">Voltar aos meus ambientes</a>
-            </div>
+            <LoadState error={error} onRetry={() => setRetry(value => value + 1)} />
           ) : data.locked ? (
             <form
               className="env-unlock env-card"
@@ -352,21 +370,9 @@ export default function EnvironmentWorkspace({ id }) {
               </div>
               {tab === 'dashboard' && (
                 <>
-                  <div className="env-stats">
-                    {[
-                      ['Participantes', data.members.length],
-                      ['Commits observados', sum('commits')],
-                      ['PRs criados', sum('pullRequests')],
-                      ['Issues criadas', sum('issues')],
-                      ['Entregas pendentes', pending]
-                    ].map(([label, value]) => (
-                      <article key={label} className="env-card">
-                        <span>{label}</span>
-                        <strong>{value}</strong>
-                      </article>
-                    ))}
-                  </div>
-                  <p className="env-muted">
+                  <MetricCards metrics={metrics} />
+                  <CommitHistory snapshots={mySnapshots} days={days} onCollect={() => navigate('members')} />
+                  <p className="env-muted env-coverage">
                     {owner
                       ? `${visibleSnapshots.length} de ${data.members.length} participantes com dados atualizados neste período.`
                       : 'Os indicadores de atividade deste resumo são seus.'}{' '}
@@ -377,9 +383,7 @@ export default function EnvironmentWorkspace({ id }) {
                     <section className="env-card">
                       <h2>Próximas atividades</h2>
                       {!data.activities.length ? (
-                        <p className="env-muted">
-                          Nenhuma atividade cadastrada.
-                        </p>
+                        <EmptyState icon={ListChecks} title="Nenhuma atividade cadastrada" detail="As atividades da turma vão aparecer aqui." action="Abrir atividades" onAction={() => navigate('activities')} />
                       ) : (
                         [...data.activities]
                           .sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt))
@@ -439,7 +443,9 @@ export default function EnvironmentWorkspace({ id }) {
                 </>
               )}
               {tab === 'members' && (
-                <section className="env-card">
+                <>
+                <ParticipantComparison members={data.members} snapshots={visibleSnapshots} onDetails={setMemberDetails} />
+                <section className="env-card" id="env-participant-table">
                   <h2>Turma e acompanhamento</h2>
                   <p className="env-muted">
                     Dados do GitHub refletem a última coleta manual. Cada
@@ -450,16 +456,16 @@ export default function EnvironmentWorkspace({ id }) {
                       <thead>
                         <tr>
                           <th>Pessoa</th>
-                          <th>Commits</th>
-                          <th>PRs</th>
-                          <th>Issues</th>
+                          <th className="env-numeric">Commits</th>
+                          <th className="env-numeric">PRs</th>
+                          <th className="env-numeric">Issues</th>
                           <th>Última atividade observada</th>
-                          <th>Coleta</th>
+                          <th className="env-centered">Coleta</th>
                           {owner && <th>Gestão</th>}
                         </tr>
                       </thead>
                       <tbody>
-                        {data.members.map((member) => {
+                        {data.members.slice((currentMemberPage - 1) * 10, currentMemberPage * 10).map((member) => {
                           const s = visibleSnapshots.find(
                             (row) => row.githubId === member.githubId
                           );
@@ -483,11 +489,11 @@ export default function EnvironmentWorkspace({ id }) {
                                   <small>Responsável</small>
                                 )}
                               </td>
-                              <td>{s?.commits ?? '—'}</td>
-                              <td>{s?.pullRequests ?? '—'}</td>
-                              <td>{s?.issues ?? '—'}</td>
+                              <td className="env-numeric">{s?.commits ?? '—'}</td>
+                              <td className="env-numeric">{s?.pullRequests ?? '—'}</td>
+                              <td className="env-numeric">{s?.issues ?? '—'}</td>
                               <td>{formatDate(s?.lastActivity)}</td>
-                              <td>
+                              <td className="env-centered">
                                 {s ? (
                                   <>
                                     {formatDate(s.syncedAt)}
@@ -538,7 +544,9 @@ export default function EnvironmentWorkspace({ id }) {
                       </tbody>
                     </table>
                   </div>
+                  <Pagination page={currentMemberPage} pages={memberPages} onPage={setMemberPage} label="Páginas de participantes" />
                 </section>
+                </>
               )}
               {tab === 'projects' && (
                 <>
@@ -563,7 +571,7 @@ export default function EnvironmentWorkspace({ id }) {
                       <label>
                         Nome
                         <input
-                          name="name"
+                          name="name" id="env-project-name"
                           required
                           minLength={2}
                           maxLength={100}
@@ -621,7 +629,7 @@ export default function EnvironmentWorkspace({ id }) {
                         (m) => m.githubId === project.githubId
                       );
                       return (
-                        <article className="env-card" key={project._id}>
+                        <article className="env-card" key={project._id} id={`env-item-${project._id}`}>
                           <span className="env-eyebrow">
                             {project.language}
                           </span>
@@ -651,7 +659,7 @@ export default function EnvironmentWorkspace({ id }) {
                     })}
                   </div>
                   {!data.projects.length && (
-                    <p className="env-muted">Nenhum projeto vinculado ainda.</p>
+                    <EmptyState icon={FolderGit2} title="Nenhum projeto vinculado" detail="Adicione um projeto para começar a acompanhar a atividade." action="Criar projeto" onAction={() => document.getElementById('env-project-name')?.focus()} />
                   )}
                 </>
               )}
@@ -676,7 +684,7 @@ export default function EnvironmentWorkspace({ id }) {
                         <label>
                           Título
                           <input
-                            name="title"
+                            name="title" id="env-activity-title"
                             required
                             minLength={3}
                             maxLength={120}
@@ -713,7 +721,7 @@ export default function EnvironmentWorkspace({ id }) {
                         s.activityId === task._id && s.githubId === me?.githubId
                     );
                     return (
-                      <article className="env-card" key={task._id}>
+                      <article className="env-card" key={task._id} id={`env-item-${task._id}`}>
                         <h2>{task.title}</h2>
                         <p className="env-prewrap">{task.description}</p>
                         {task.referenceRepository && (
@@ -866,7 +874,7 @@ export default function EnvironmentWorkspace({ id }) {
                     );
                   })}
                   {!data.activities.length && (
-                    <p className="env-muted">Nenhuma atividade cadastrada.</p>
+                    <EmptyState icon={ListChecks} title="Nenhuma atividade cadastrada" detail={owner ? 'Cadastre a primeira atividade da turma.' : 'As atividades aparecem quando o responsável as cadastrar.'} action={owner ? 'Criar atividade' : 'Voltar à visão geral'} onAction={() => owner ? document.getElementById('env-activity-title')?.focus() : navigate('dashboard')} />
                   )}
                 </>
               )}
@@ -958,7 +966,7 @@ export default function EnvironmentWorkspace({ id }) {
                       </article>
                     ))}
                     {!messages.length && (
-                      <p className="env-muted">Comece a conversa da turma.</p>
+                      <EmptyState icon={MessagesSquare} title="Comece a conversa da turma." detail="As mensagens ficam visíveis só para os membros." action="Escrever mensagem" onAction={() => document.getElementById('env-message')?.focus()} />
                     )}
                   </div>
                   <form
@@ -1113,6 +1121,7 @@ export default function EnvironmentWorkspace({ id }) {
             </>
           )}
         </main>
+        </div>
       </div>
       {profile && (
         <SafetyProvider

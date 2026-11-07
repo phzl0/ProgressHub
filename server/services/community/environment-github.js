@@ -85,6 +85,7 @@ async function refresh(db, user, id, body, session, github) {
     const contributions =
       data.data.user.contributionsCollection.commitContributionsByRepository;
     const rows = [];
+    const commitsByDay = new Map();
     let commits = 0,
       pullRequests = 0,
       issues = 0,
@@ -109,6 +110,10 @@ async function refresh(db, user, id, body, session, github) {
         (sum, node) => sum + node.commitCount,
         0
       );
+      for (const node of contribution?.contributions.nodes || []) {
+        const day = node.occurredAt.slice(0, 10);
+        commitsByDay.set(day, (commitsByDay.get(day) || 0) + node.commitCount);
+      }
       const [prs, issue, lang] = await Promise.all([
         github.get('/search/issues', {
           params: {
@@ -156,6 +161,11 @@ async function refresh(db, user, id, body, session, github) {
       fail(403, 'Participante removido durante a atualização.');
     const snapshot = {
       commits,
+      commitsByDay: [...commitsByDay].sort(([a], [b]) => a.localeCompare(b)).map(([day, count]) => ({ day, count })),
+      previous: !lease.value.partial && Number.isFinite(lease.value.commits) ? {
+        commits: lease.value.commits, pullRequests: lease.value.pullRequests,
+        issues: lease.value.issues, syncedAt: lease.value.syncedAt
+      } : null,
       pullRequests,
       issues,
       languages,
