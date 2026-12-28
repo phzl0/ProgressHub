@@ -9,6 +9,7 @@ test('season deadline is first day of the next month in UTC', () => {
   expect(seasonDeadline('2026-12').toISOString()).toBe('2027-01-01T00:00:00.000Z');
   expect(seasonDeadline('2026-13')).toBeNull();
   render(<SeasonBanner period="2020-12" position={7}/>);
+  expect(screen.getByText('Temporada de dezembro de 2020')).toBeInTheDocument();
   expect(screen.getByText('Temporada encerrada')).toBeInTheDocument();
   expect(screen.getByText('#7 · Sua posição')).toBeInTheDocument();
 });

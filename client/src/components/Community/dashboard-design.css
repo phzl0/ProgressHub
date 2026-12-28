@@ -16,7 +16,7 @@
 .ql-site-shell .ql-metric p { grid-column: 1; grid-row: 1; font-size: 14px; font-weight: 500; color: var(--ph-dashboard-muted); margin: 0; min-height: 0; }
 .ql-site-shell .ql-metric-icon { grid-column: 2; grid-row: 1; margin: 0; align-self: start; }
 .ql-site-shell .ql-metric > strong { grid-column: 1/-1; grid-row: 2; font-size: clamp(30px,3vw,36px); font-weight: 800; font-variant-numeric: tabular-nums; margin: 0; }
-.ql-site-shell .ql-metric > small { grid-column: 1/-1; color: var(--ph-dashboard-muted); margin: 0; font-size: 12px; }
+.ql-site-shell .ql-metric > small { grid-column: 1/-1; color: var(--ph-dashboard-muted); margin: 0; font-size: 13px; }
 .ql-site-shell .ql-metric-comparison { display: flex; align-items: center; gap: 4px; }
 .ql-site-shell .ql-metric-loading { width: 72px; height: 40px; display: block; border-radius: 8px; background: var(--ph-dashboard-skeleton); animation: ph-dashboard-pulse 1.6s ease-in-out infinite; }
 @keyframes ph-dashboard-pulse { 50% { opacity: .45; } }

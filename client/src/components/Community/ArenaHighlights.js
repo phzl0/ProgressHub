@@ -8,6 +8,11 @@ export function seasonDeadline(period) {
   const [year, month] = period.split('-').map(Number);
   return new Date(Date.UTC(year, month, 1));
 }
+export function seasonName(period) {
+  const end = seasonDeadline(period);
+  if (!end) return period || '';
+  return new Date(end.getTime() - 86400000).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
 export function SeasonBanner({ period, position }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -21,7 +26,7 @@ export function SeasonBanner({ period, position }) {
   const left = hours > 24 ? `${Math.floor(hours / 24)}d ${hours % 24}h restantes` : hours > 0 ? `${hours}h restantes` : 'Temporada encerrada';
   return <section className="arena-season" aria-label="Temporada em destaque">
     <div className="arena-season-emblem"><Flag size={24} aria-hidden="true" /></div>
-    <div className="arena-season-title"><p>ARENA DE CONTRIBUIÇÕES</p><h2>Temporada {period}</h2><span><CalendarDays size={16} aria-hidden="true" /> {left}</span></div>
+    <div className="arena-season-title"><p>ARENA DE CONTRIBUIÇÕES</p><h2>Temporada de {seasonName(period)}</h2><span><CalendarDays size={16} aria-hidden="true" /> {left}</span></div>
     <div className="arena-season-actions"><span><Trophy size={16} aria-hidden="true" /> {position ? `#${numbers.format(position)} · Sua posição` : 'Sem posição registrada'}</span><a href="#ranking/community" className="ql-button ql-button-secondary">Missão comunitária</a></div>
   </section>;
 }

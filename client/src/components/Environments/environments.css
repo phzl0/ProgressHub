@@ -36,7 +36,7 @@
   margin: 8px 0;
 }
 .env-beta {
-  font-size: 11px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 1px;
   border: 1px solid #4a695b;
@@ -81,7 +81,7 @@
 }
 .env-brand small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--env-muted);
 }
@@ -160,7 +160,7 @@
   color: var(--env-accent);
   text-transform: uppercase;
   letter-spacing: 1.6px;
-  font-size: 11px;
+  font-size: 13px;
   margin: 0 0 8px;
 }
 .env-muted {
@@ -210,7 +210,7 @@
 .env-stats span {
   display: block;
   color: var(--env-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .env-stats strong {
   font-size: 31px;
@@ -412,7 +412,7 @@
 }
 .env-message small {
   color: var(--env-muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 .env-chat-compose {
   display: flex;
@@ -479,7 +479,7 @@
   .env-topbar {
     padding: 16px 16px;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .env-main {
     padding: 24px 16px;
@@ -546,7 +546,7 @@
 .env-shell .env-icon-button:hover { background: var(--env-hover); }
 .env-account-button img { width: 24px; height: 24px; object-fit: cover; border-radius: 50%; }
 .env-account-button > span { max-width: 128px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.env-notice-count { position: absolute; right: -4px; top: -4px; border-radius: 999px; min-width: 16px; padding: 0 4px; color: #10271b; background: var(--env-positive); font-size: 12px; font-weight: 700; }
+.env-notice-count { position: absolute; right: -4px; top: -4px; border-radius: 999px; min-width: 16px; padding: 0 4px; color: #10271b; background: var(--env-positive); font-size: 13px; font-weight: 700; }
 .env-header-popover { position: absolute; top: calc(100% + 8px); left: 0; width: min(360px, calc(100vw - 32px)); z-index: 12; background: var(--env-panel); border: 1px solid var(--env-border-strong); padding: 8px; border-radius: 8px; box-shadow: 0 16px 32px var(--env-overlay); }
 .env-header-actions .env-header-popover { left: auto; right: 0; }
 .env-header-popover h2,.env-header-popover p { margin: 8px; font-size: 14px; }
@@ -584,7 +584,7 @@
 .env-skeleton-metric { height: 136px; }
 .env-skeleton-chart { height: 240px; }
 @keyframes env-pulse { 50% { opacity: .45; } }
-.env-shell .env-table-scroll th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.env-shell .env-table-scroll th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
 .env-shell .env-table-scroll th,.env-shell .env-table-scroll td { padding: 16px 8px; }
 .env-shell .env-table-scroll tr:hover td { background: var(--env-surface-hover); }
 .env-shell .env-table-scroll .env-numeric { text-align: right; font-variant-numeric: tabular-nums; }
@@ -594,13 +594,13 @@
 .env-shell .env-pagination button { background: var(--env-panel); color: var(--env-text); border-color: var(--env-line); margin: 0; }
 .env-chart-card { --plot-height: 128px; }
 .env-chart-frame { display: flex; gap: 8px; padding-top: 24px; min-width: 0; }
-.env-chart-axis { height: var(--plot-height); color: var(--env-muted); display: flex; flex-direction: column; align-items: end; justify-content: space-between; font-size: 12px; }
+.env-chart-axis { height: var(--plot-height); color: var(--env-muted); display: flex; flex-direction: column; align-items: end; justify-content: space-between; font-size: 13px; }
 .env-chart-columns { display: flex; gap: 8px; flex: 1; min-width: 0; }
 .env-chart-column { flex: 1; min-width: 0; text-align: center; }
 .env-chart-track { display: flex; align-items: end; justify-content: center; height: var(--plot-height); border-bottom: 1px solid var(--env-line); background: linear-gradient(to bottom,var(--env-line) 1px,transparent 1px) 0 0 / 100% 50%; }
 .env-shell .env-chart-bar { width: min(100%, 56px); position: relative; height: max(8px,var(--bar-size)); min-height: 0; padding: 0; margin: 0; background: var(--env-chart); border: 0; border-radius: 4px 4px 0 0; }
-.env-chart-date { display: block; margin-top: 8px; font-size: 12px; color: var(--env-muted); }
-.env-chart-tooltip { pointer-events: none; display: none; position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: 224px; background: var(--env-field); color: var(--env-text); border: 1px solid var(--env-border-strong); border-radius: 8px; padding: 8px; font-size: 12px; }
+.env-chart-date { display: block; margin-top: 8px; font-size: 13px; color: var(--env-muted); }
+.env-chart-tooltip { pointer-events: none; display: none; position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: 224px; background: var(--env-field); color: var(--env-text); border: 1px solid var(--env-border-strong); border-radius: 8px; padding: 8px; font-size: 13px; }
 .env-chart-column:first-child .env-chart-tooltip { left: 0; transform: none; }
 .env-chart-column:last-child .env-chart-tooltip { left: auto; right: 0; transform: none; }
 .env-chart-bar:hover .env-chart-tooltip,.env-chart-bar:focus-visible .env-chart-tooltip,.env-compare-row:hover .env-chart-tooltip,.env-compare-row:focus-visible .env-chart-tooltip { display: block; }
@@ -620,7 +620,7 @@
   .env-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .env-chart-columns { gap: 4px; }
   .env-chart-column:nth-child(even):not(:last-child) .env-chart-date { visibility: hidden; }
-  .env-chart-date { font-size: 10px; }
+  .env-chart-date { font-size: 12px; }
   .env-compare-row { gap: 8px !important; }
 }
 @media(prefers-reduced-motion:reduce) { .env-skeleton { animation: none; } }
