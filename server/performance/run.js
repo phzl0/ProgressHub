@@ -152,7 +152,10 @@ async function main() {
     const scenarios = [];
     for (const [i, concurrency] of [1, 10, 25].entries()) scenarios.push(await scenario(port, fixture, concurrency, i + 2, metrics));
     let limited = 0;
-    for (let i = 0; i < 125; i++) { const r = await request(port, '/cosmetics', fixture.users[0], '127.6.0.2'); if (r.status === 429) limited++; else assert.equal(r.status, 200); }
+    // The read limit counts per GitHub account, so use one that no scenario above has spent.
+    // Alternating addresses also proves that changing IP does not reset the account's quota.
+    const fresh = fixture.users.at(-1);
+    for (let i = 0; i < 125; i++) { const r = await request(port, '/cosmetics', fresh, `127.6.0.${2 + i % 2}`); if (r.status === 429) limited++; else assert.equal(r.status, 200); }
     assert.equal(limited, 5, 'Real read limiter must remain active');
     const report = { label: opts.label, baselineRef: opts.baselineRef || null, generatedAt: new Date().toISOString(), node: process.version, mongo: (await db.admin().serverInfo()).version,
       cpuModel: os.cpus()[0].model, logicalCPUs: os.cpus().length, totalMemoryGiB: +(os.totalmem() / 2 ** 30).toFixed(2), poolSize: 10,
