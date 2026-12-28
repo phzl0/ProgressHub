@@ -1,7 +1,7 @@
 name: Community MVP checks
 on:
   push:
-    branches: [feat/github-community-mvp]
+    branches: [feat/github-community-mvp, feat/private-learning-environments]
   pull_request:
     paths:
       - 'server/**'
@@ -43,6 +43,8 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_backup.py' -v
       - name: Verify production deployment configuration
         run: node --test scripts/prepare-vercel.test.mjs
+      - name: Verify isolated local learning environment configuration
+        run: node --test scripts/init-environments-local.test.cjs
       - name: Install frontend dependencies
         working-directory: client
         run: npm ci --ignore-scripts --no-audit --no-fund

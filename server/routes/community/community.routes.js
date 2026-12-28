@@ -9,7 +9,7 @@ const { periodFor } = require('../../services/github/scoring');
 const { tokenKey, encryptToken, githubClient } = require('../../services/github/client');
 const { readMissions, claimMission } = require('../../services/missions/store');
 const { careerFor, syncSeason, seasonHistory } = require('../../services/github/league');
-const { validateProfile, profileSettings } = require('../../services/github/profile-settings');
+const { validateProfile, validateFeaturedAchievements, profileSettings } = require('../../services/github/profile-settings');
 const { weeklySummary } = require('../../services/community/engagement');
 const { readProjectGoal, createProjectGoal, updateProjectGoal } = require('../../services/community/project-goals');
 const { basicInventoryFor, appearanceFor, inventoryFor, claimWelcome, validateOwnedAppearance } = require('../../services/community/cosmetics');
@@ -34,6 +34,8 @@ router.use(async(req,res,next)=>{
   try{await require('../../services/community/permissions').assertCanWrite(await connectToDatabase(),req.user);next();}
   catch(e){res.status(e.status||503).json({error:e.status?e.message:'Não foi possível verificar sua conta.'});}
 });
+
+router.use('/environments', require('./environments.routes').createRouter());
 
 // Mutations are only accepted from the configured frontend (also prevents CSRF).
 function sameOrigin(req, res, next) {
@@ -169,7 +171,7 @@ router.get('/me', authenticateToken, async (req, res) => {
     // Analytics must not prevent an otherwise valid profile response.
     await require('../../services/community/admin-analytics').recordVisit(db,req.user)
       .catch(() => console.warn('Community visit recording unavailable.'));
-    res.json({ connected: Boolean(req.user.githubId), githubId: req.user.githubId, login: req.user.githubLogin,
+    res.json({ connected: Boolean(req.user.githubId), localTestAccount: Boolean(req.user.localTestAccount), githubId: req.user.githubId, login: req.user.githubLogin,
       adminRole: require('../../services/community/permissions').roleFor(req.user), suspension: require('../../services/community/permissions').suspensionFor(req.user), name: req.user.name, picture: req.user.picture, optedIn: Boolean(req.user.communityOptIn),
       profile: profileSettings(req.user), appearance: appearanceFor(req.user), stats, position, career, backgroundSyncError: req.user.backgroundSyncError || null });
   } catch (_) { res.status(500).json({ error: 'Não foi possível carregar o perfil.' }); }
@@ -209,6 +211,13 @@ router.post('/profile', authenticateToken, sameOrigin, async (req, res) => {
   try {
     const profile = validateProfile(req.body);
     const db = await connectToDatabase();
+    if (profile.featuredAchievements?.length) {
+      const career = await careerFor(db, req.user, false);
+      validateFeaturedAchievements(profile.featuredAchievements, career.achievements || []);
+    }
+    if (profile.featuredAchievements === undefined && Array.isArray(req.user.communityProfile?.featuredAchievements)) {
+      profile.featuredAchievements = req.user.communityProfile.featuredAchievements;
+    }
     const bannerChanged = profile.banner !== (req.user.communityProfile?.banner || '');
     await db.collection('users').updateOne({ _id: req.user._id }, { $set: { communityProfile: profile, ...(bannerChanged ? { 'communityAppearance.cover': 'custom' } : {}) } });
     const fresh = await db.collection('users').findOne({ _id: req.user._id }, { projection: { communityAppearance: 1 } });

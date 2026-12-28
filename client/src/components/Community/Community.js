@@ -1,3 +1,4 @@
+import EnvironmentHub from '../Environments/EnvironmentHub';
 import HomePosts from './HomePosts';
 import {ChatDockProvider} from './ChatDock';
 import Mailbox from './Mailbox';
@@ -10,6 +11,7 @@ import { readApiResponse } from './apiResponse';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Github, Trophy, GitCommitHorizontal, GitPullRequest, ArrowUpRight, Zap, ShieldCheck } from 'lucide-react';
 import ProgressChart from './ProgressChart';
+import { ProgressHighlights, SeasonBanner } from './ArenaHighlights';
 import './community.css';
 import './inventory.css';
 import './site-layout.css';
@@ -27,6 +29,7 @@ import Achievements from './Achievements';
 import BrasiliaClock from './BrasiliaClock';
 import PopularProjects from './PopularProjects';
 import './community-growth.css';
+import './dashboard-design.css';
 import CommunityHeader from './CommunityHeader';
 import HomeBanners from './HomeBanners';
 import RankingPodium from './RankingPodium';
@@ -96,7 +99,7 @@ export default function Community() {
         const user = await request('/me');
         if (mounted) { setMe(user); setSyncWarning(user.backgroundSyncError || ''); setError(previous => previous.startsWith('Muitas consultas') ? '' : previous); }
         // Refresh while visible; no unattended server scheduling yet.
-        if (!workerActive && user.connected && (!user.stats || Date.now() - new Date(user.stats.syncedAt).getTime() >= 600000)) {
+        if (!workerActive && user.connected && !user.localTestAccount && (!user.stats || Date.now() - new Date(user.stats.syncedAt).getTime() >= 600000)) {
           try {
             await request('/sync', {});
             const profile = await request('/me');
@@ -176,7 +179,7 @@ export default function Community() {
   const activeDays = stats?.commitDays?.length || 0;
   const subtitle = tab === 'achievements' ? 'Marcos permanentes. Cada conquista tem seu valor.' : tab === 'settings' ? 'A experiência do seu jeito.' : tab === 'account' ? 'Sua identidade conectada pelo GitHub.' : tab === 'privacy' ? 'Você escolhe como participa da comunidade.' : tab === 'information' ? 'Conheça os critérios e tire suas dúvidas.' : tab === 'goals' ? 'Projetos para construir. Metas no seu ritmo.' : tab === 'missions' ? 'Objetivos simples. Bônus que aceleram sua evolução.' : tab === 'me' ? 'Seu lugar na comunidade. Sua história de evolução.' : tab === 'seasons' ? 'Novas disputas. Uma carreira que continua.' : tab === 'profile' ? 'Conheça quem está construindo junto com você.' : tab === 'ranking' ? 'Encontre seu lugar entre quem constrói.' : tab === 'progress' ? 'Entenda seu ritmo. Evolua a cada contribuição.' : 'Mais uma contribuição. Mais perto do próximo nível.';
   const group = parentView(tab);
-  const showIntroduction = !['dashboard', 'ranking', 'missions', 'progress', 'goals', 'profile', 'me', 'community', 'seasons','mail'].includes(tab);
+  const showIntroduction = !['dashboard', 'ranking', 'missions', 'progress', 'goals', 'profile', 'me', 'community', 'seasons','mail','environments'].includes(tab);
   if(tab==='admin')return <div className="ql-game ql-site-shell"><ActionToasts/><AdminPanel connected={me?.connected}/></div>;
   return <SafetyProvider connected={me?.connected} viewerId={me?.githubId}><ChatDockProvider key={me?.githubId||'guest'} connected={me?.connected} ready={Boolean(me)}><div className="ql-game ql-site-shell"><ActionToasts />
     <a className="ql-skip-link" href="#community-main" onClick={event => { event.preventDefault(); document.getElementById('community-main')?.focus(); }}>Ir para o conteúdo</a>
@@ -190,13 +193,16 @@ export default function Community() {
         {me?.suspension&&<p role="status" className="ph-admin-warning">Sua participação está suspensa até {new Date(me.suspension.until).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})}. {me.suspension.reason} Você pode consultar o site e usar a Central de segurança.</p>}
         {error && <p role="alert" className="ql-error">{error}</p>}
         {loading && <p role="status" className="ql-muted">Carregando sua jornada e contribuições…</p>}
+        {tab === 'environments' && <EnvironmentHub connected={me?.connected} loading={loading}/>}
         {tab === 'dashboard' && <>
           <BrasiliaClock/>
           <div className="ql-dashboard-top">
             <HomeBanners navigate={navigate} autoplay={bannerAutoplay} />
             <section className="ql-panel ql-profile-card"><div className="ql-profile-heading">{me?.picture ? <CosmeticAvatar src={me.picture} appearance={me.appearance} frame={me.appearance?.frame} size={44} /> : <span className="ql-avatar-placeholder"><Github size={24} /></span>}<div><strong>{me?.login ? `@${me.login}` : 'Seu perfil começa aqui'}</strong><span>{career?.title || 'Explorador'} · Nível {level}</span></div><ShieldCheck className="ql-green" size={20} /></div><div className="ql-xp-total">{number(career?.xp)} <span>XP</span><small>CARREIRA PERMANENTE</small></div><div className="ql-progress-label"><span>Nível {level}</span><strong>{progress}%</strong><span>Nível {level + 1}</span></div><div className="ql-xp-track" role="progressbar" aria-label={`Progresso para o nível ${level + 1}`} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${progress}%` }} /></div><p className="ql-caption">Faltam {number((career?.nextLevelXP || 200) - (career?.experience || 0))} XP para seu próximo nível.</p>{me?.optedIn && me?.githubId && <a className="ql-own-profile" href={`#profile/${me.githubId}`}>Ver meu perfil público <ArrowUpRight size={13} /></a>}</section>
           </div>
-          <div className="ql-metrics"><Metric tone="blue" icon={GitCommitHorizontal} label="Commits pontuados" value={number(stats?.commits)} note="10 XP por commit elegível" /><Metric tone="purple" icon={GitPullRequest} label="PRs mesclados pontuados" value={number(stats?.mergedPRs)} note="50 XP por PR + bônus de colaboração" /><Metric icon={Zap} label="Dias com commits" value={number(activeDays)} note="Atividade reconhecida neste mês" /><Metric tone="gold" icon={Trophy} label="Sua posição global" value={position ? `#${position}` : '—'} note={me?.optedIn ? 'Ranking da temporada atual' : 'Participe na aba Ranking'} /></div>
+          <div className="ql-metrics"><Metric loading={loading} tone="blue" icon={GitCommitHorizontal} label="Commits pontuados" value={number(stats?.commits)} note="10 XP por commit elegível" /><Metric loading={loading} tone="purple" icon={GitPullRequest} label="PRs mesclados pontuados" value={number(stats?.mergedPRs)} note="50 XP por PR + bônus de colaboração" /><Metric loading={loading} icon={Zap} label="Dias com commits" value={number(activeDays)} note="Atividade reconhecida neste mês" /><Metric loading={loading} tone="gold" icon={Trophy} label="Sua posição global" value={position ? `#${position}` : '—'} note={me?.optedIn ? 'Ranking da temporada atual' : 'Participe na aba Ranking'} /></div>
+          <SeasonBanner period={ranking.period} position={position} />
+          <ProgressHighlights enabled={Boolean(me?.connected && !me?.localTestAccount)} revision={stats?.syncedAt} />
           <CareerTop revision={`${stats?.syncedAt}:${stats?.xp}:${me?.optedIn}:${me?.appearance?.frame}`} login={me?.login} />
           <PopularProjects connected={Boolean(me?.connected)}/><HomePosts/>
         </>}
@@ -205,7 +211,7 @@ export default function Community() {
         {tab==='mail'&&<Mailbox connected={me?.connected}/>}
         {tab === 'progress' && <>
           <WeeklySummary connected={me?.connected} revision={`${stats?.syncedAt}:${stats?.missionXP}`} />
-          <div className="ql-metrics ql-three-metrics"><Metric icon={Zap} label="XP da temporada" value={number(xp)} note="Commits + PRs elegíveis" /><Metric tone="blue" icon={GitCommitHorizontal} label="XP em commits" value={number(stats?.breakdown?.commitXP)} note={`${activeDays} dias com contribuições`} /><Metric tone="purple" icon={GitPullRequest} label="XP em PRs" value={number(stats?.breakdown?.pullRequestXP)} note="Contribuições públicas mescladas" /></div>
+          <div className="ql-metrics ql-three-metrics"><Metric loading={loading} icon={Zap} label="XP da temporada" value={number(xp)} note="Commits + PRs elegíveis" /><Metric loading={loading} tone="blue" icon={GitCommitHorizontal} label="XP em commits" value={number(stats?.breakdown?.commitXP)} note={`${activeDays} dias com contribuições`} /><Metric loading={loading} tone="purple" icon={GitPullRequest} label="XP em PRs" value={number(stats?.breakdown?.pullRequestXP)} note="Contribuições públicas mescladas" /></div>
           <section className="ql-panel"><div className="ql-panel-head"><div><p className="ql-eyebrow">CONSTÂNCIA VIRA EVOLUÇÃO</p><h2>Seu ritmo de contribuição</h2></div><span className="ql-tag"><span className="ql-live-dot" /> XP DIÁRIO DE COMMITS</span></div><ProgressChart stats={stats} /></section>
           {me?.connected&&<XPHistory revision={`${stats?.syncedAt}:${stats?.xp}`} />}
           {me?.connected ? <ScoreDetails stats={stats} /> : <section className="ql-panel ql-empty"><Github size={30} /><h2>Seu progresso tem um ponto de partida.</h2><p>Entre com GitHub para acompanhar suas atividades e o detalhamento do XP.</p><a href={`${API}/auth`} className="ql-button">Conectar meu GitHub <ArrowUpRight size={16} /></a></section>}
@@ -213,7 +219,8 @@ export default function Community() {
         {tab === 'ranking' && <>
           <div className="ql-ranking-kind" role="group" aria-label="Tipo de ranking"><button aria-pressed={rankKind === 'global'} onClick={() => { setRankKind('global'); window.location.hash = 'ranking'; }}>Global</button><button aria-pressed={rankKind === 'community'} onClick={() => { setRankKind('community'); window.location.hash = 'ranking/community'; }}>Comunitário</button></div>
           {rankKind === 'community' ? <CommunityRanking connected={me?.connected} revision={stats?.syncedAt} /> : <>
-          <section className="ql-rank-intro"><div><span className="ql-tag ql-green-tag"><Trophy size={13} /> TEMPORADA {ranking.period}</span></div>{me?.connected && <div className="ql-ranking-position"><small>SUA POSIÇÃO</small><strong>{position ? `#${position}` : '—'}</strong><button className="ql-button ql-button-secondary" disabled={busy || loading} onClick={participate}>{me.optedIn ? 'Sair do ranking' : 'Participar do ranking'}<ArrowUpRight size={15} /></button></div>}</section>
+          <SeasonBanner period={ranking.period} position={position} />
+          <section className="ql-rank-intro">{me?.connected && <div className="ql-ranking-position"><small>SUA POSIÇÃO</small><strong>{position ? `#${position}` : '—'}</strong><button className="ql-button ql-button-secondary" disabled={busy || loading} onClick={participate}>{me.optedIn ? 'Sair do ranking' : 'Participar do ranking'}<ArrowUpRight size={15} /></button></div>}</section>
           <RankingPodium users={ranking.users} />
           <section className="ql-panel"><div className="ql-panel-head"><h2>Classificação global</h2><span className="ql-tag">TOP 100 · {ranking.period}</span></div>{!ranking.users.length ? <div className="ql-empty"><Trophy size={36} /><h3>A arena está aberta.</h3><p>Sincronize suas contribuições e participe para iniciar o ranking.</p></div> : <div className="ql-table-scroll"><table className="ql-ranking-table"><caption className="ql-sr-only">Ranking global mensal por XP</caption><thead><tr><th scope="col">Posição</th><th scope="col">Desenvolvedor</th><th scope="col">Nível</th><th scope="col">XP da temporada</th></tr></thead><tbody>{ranking.users.map((user, index) => <tr key={user.githubId} className={user.githubLogin === me?.login ? 'ql-my-row' : ''}><th scope="row">#{String(index + 1).padStart(2, '0')}</th><td><div className="ql-table-profile"><CosmeticAvatar src={user.picture} appearance={user.appearance} frame={user.appearance?.frame} size={42} /><div><a href={`#profile/${user.githubId}`}>@{user.githubLogin}{user.githubLogin === me?.login && <span className="ql-you">VOCÊ</span>}</a><small>{user.career?.title || user.githubStats.title}</small><CosmeticTitle appearance={user.appearance} title={user.appearance?.title} /></div></div></td><td><span className="ql-level-chip">LVL {user.career?.level || user.githubStats.level}</span></td><td className="ql-green">{number(user.githubStats.xp)} XP</td></tr>)}</tbody></table></div>}<p className="ql-caption">Participar torna seu resumo de progresso e conquistas públicos. Ao sair, seu perfil fica indisponível para novas consultas. Empates seguem o identificador estável da conta. A posição considera todos os participantes, mesmo fora do Top 100.</p></section>
           </>}
@@ -229,6 +236,6 @@ export default function Community() {
     <div className="ql-site-footer"><CommunityFooter /></div>
   </div></ChatDockProvider></SafetyProvider>;
 }
-function Metric({ icon: Icon, label, value, note, tone = 'green' }) {
-  return <section className={`ql-panel ql-metric ql-tone-${tone}`}><span className="ql-metric-icon"><Icon size={19} /></span><p>{label}</p><strong>{value}</strong><small>{note}</small></section>;
+function Metric({ icon: Icon, label, value, note, loading, tone = 'green' }) {
+  return <section className={`ql-panel ql-metric ql-tone-${tone}`}><span className="ql-metric-icon"><Icon size={19} /></span><p>{label}</p><strong>{loading ? <span className="ql-metric-loading" role="status" aria-label={`Carregando ${label}`} /> : value}</strong><small className="ql-metric-comparison">— Sem comparação</small><small>{note}</small></section>;
 }

@@ -47,7 +47,7 @@ sudo docker compose --env-file .env.test logs -f server community-worker
 
 Aguarde o servidor conectar ao MongoDB. `Ctrl+C` sai dos logs sem parar os serviços. Se seu usuário já tem acesso ao Docker, pode omitir `sudo`.
 
-**5. Abra [http://localhost:3000/community](http://localhost:3000/community)** e entre pelo GitHub. Saúde da API: [http://localhost:3001/api/health](http://localhost:3001/api/health).
+**5. Abra [http://localhost:3000/community](http://localhost:3000/community)** e abra **Ambientes → Login de teste local** ou entre pelo GitHub. Saúde da API: [http://localhost:3001/api/health](http://localhost:3001/api/health).
 
 ### Rodar no Windows — PowerShell
 
@@ -76,9 +76,11 @@ docker compose --env-file .env.test logs -f server community-worker
 
 Use `Ctrl+C` para sair dos logs. Não use `sudo` no PowerShell.
 
-**5. Abra [http://localhost:3000/community](http://localhost:3000/community)** e entre pelo GitHub. O Docker Desktop precisa permanecer em execução.
+**5. Abra [http://localhost:3000/community](http://localhost:3000/community)** e abra **Ambientes → Login de teste local** ou entre pelo GitHub. O Docker Desktop precisa permanecer em execução.
 
-### Configuração local obrigatória — ambos os sistemas
+### Configuração local — ambos os sistemas
+
+Para **login de teste local**, configure MongoDB local, endereço do cliente e segredos abaixo. Os passos 1 e 2 e os valores de `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` só são necessários para usar GitHub real.
 
 1. No GitHub, abra **Settings → Developer settings → OAuth Apps → New OAuth App** ([atalho](https://github.com/settings/developers)). Crie uma aplicação exclusiva para esta cópia local.
 2. Defina **Homepage URL** como `http://localhost:3000` e **Authorization callback URL** exatamente como `http://localhost:3001/api/community/auth/callback`.
@@ -211,3 +213,28 @@ A disponibilidade depende da versão e da configuração do ambiente. Limites e 
 O Progress Hub evolui a partir do [QuestLog, de hussaino03](https://github.com/hussaino03/QuestLog), originalmente voltado à produtividade gamificada. O nome do repositório e partes do código preservam essa origem.
 
 Adaptação e manutenção: [phzl0](https://github.com/phzl0). Consulte a [licença do repositório](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/LICENSE) e os guias técnicos da branch da comunidade.
+
+
+## Ambientes privados para turmas e equipes — Beta em desenvolvimento
+
+Nova interface separada com menu lateral: dashboard do responsável e do participante, projetos públicos do GitHub, atividades, entregas com avaliação manual, acompanhamento por período e chat exclusivo dos membros. Cadastro e aceite de convite continuam na interface padrão. A gestão exige GitHub e uma senha adicional; participantes entram por convite.
+
+**Disponível na branch `feat/private-learning-environments`, para teste local. Não foi publicada no site online.** O laboratório usa banco/volume próprios e portas 3100/3101, sem usar o Atlas de produção.
+
+Para testar sem OAuth, abra **Ambientes → Login de teste local**. O Compose local oferece contas próprias de teste e repositórios simulados; o login do site público segue pelo GitHub.
+
+Consulte [o guia completo de ambientes privados](docs/PRIVATE_ENVIRONMENTS.md) para instalação Docker, OAuth local separado, permissões, dados coletados, testes e limitações.
+
+Consulte [Design do Progress Hub](docs/UI_DESIGN_SYSTEM.md) para regras de interface e interpretação dos gráficos.
+
+A identidade Arena usa uma paleta forte em todas as áreas. A tela inicial destaca os próximos objetivos, o ranking mostra a temporada vigente, e cada usuário pode exibir até três conquistas desbloqueadas no perfil.
+
+## Ideias a desenvolver
+
+- Evoluir ambientes privados para professores/equipes com rubricas de avaliação, exportação de relatórios e equipes por atividade.
+- Convidar pessoas específicas, acrescentar monitores/coadministradores e integrar GitHub Classroom.
+- Registrar entregas por commit/PR, histórico de avaliações e trilha de auditoria.
+- Desenvolver recuperação da senha do ambiente, arquivamento, retenção e exclusão completa de dados.
+- Criar notificações de prazos e evolução temporal dos projetos, sem usar número de commits como nota automática.
+- Explorar desafios cooperativos por turma e retrospectivas de temporada com marcos pessoais.
+- Retomar cosméticos avançados e melhorias da comunidade após validar os fluxos principais.

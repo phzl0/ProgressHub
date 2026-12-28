@@ -3,10 +3,18 @@ import { Award, GitCommitHorizontal, GitPullRequest, CalendarDays, MessageSquare
 import useCommunityData from './useCommunityData';
 const icons = { commits: GitCommitHorizontal, pulls: GitPullRequest, consistency: CalendarDays, reviews: MessageSquareCode, collaboration: Handshake, missions: ScrollText, releases: Rocket, career: TrendingUp };
 export function AchievementIcon({ category, size = 23 }) { const Icon = icons[category] || Award; return <Icon size={size} aria-hidden="true" />; }
+export function achievementRarity(item) {
+  if (item.xp >= 5000) return ['legendary', 'Lendária'];
+  if (item.tone === 'gold' || item.xp >= 2000) return ['epic', 'Épica'];
+  if (item.tone === 'purple' || item.xp >= 500) return ['rare', 'Rara'];
+  return ['common', 'Comum'];
+}
 function AchievementCard({ item, highlighted }) {
+  const [rarity, rarityLabel] = achievementRarity(item);
   const value = n => (n || 0).toLocaleString('pt-BR');
-  return <article id={`achievement-${item.id}`} className={`${highlighted ? 'ph-search-highlight ' : ''}ql-milestone ql-milestone-${item.tone || 'green'} ${item.unlocked ? 'is-unlocked' : ''}`}>
+  return <article id={`achievement-${item.id}`} className={`${highlighted ? 'ph-search-highlight ' : ''}ql-milestone ql-milestone-${item.tone || 'green'} arena-rarity-${rarity} ${item.unlocked ? 'is-unlocked' : ''}`}>
     <div className="ql-milestone-top"><span className="ql-milestone-emblem"><AchievementIcon category={item.category} /></span><span className="ql-milestone-reward">{item.xp > 0 ? `+${value(item.xp)} XP` : 'CONQUISTA'}</span></div>
+    <span className="arena-rarity-badge">{rarityLabel}</span>
     <h3>{item.name}</h3><p>{item.description || 'Uma conquista que faz parte da sua história.'}</p>
     <div className="ql-milestone-progress"><span style={{ width: `${item.progress || 0}%` }} /></div>
     <div className="ql-milestone-status">{item.awarded ? <><Check size={13} /> BÔNUS RECEBIDO</> : item.unlocked ? <><Award size={13} /> {item.xp > 0 ? 'BÔNUS NA PRÓXIMA SINCRONIZAÇÃO' : 'CONQUISTA DESBLOQUEADA'}</> : <><LockKeyhole size={12} /> {value(item.current)} / {value(item.target)}</>}</div>

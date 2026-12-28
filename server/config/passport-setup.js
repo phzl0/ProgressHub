@@ -13,7 +13,7 @@ passport.deserializeUser(async (id, done) => {
     const user = await db
       .collection('users')
       .findOne({ _id: new ObjectId(id) });
-    done(null, user);
+    done(null, user?.localTestAccount && !require('../routes/local-test-auth').localTestEnabled() ? false : user);
   } catch (error) {
     done(error);
   }

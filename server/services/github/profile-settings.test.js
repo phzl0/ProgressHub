@@ -21,3 +21,11 @@ test('project showcase allows three labeled projects with curated icons and reje
   assert.deepEqual(validateProfile({ projects: [project] }).projects, [{ name: 'App', description: 'Minha entrega', url: project.url, icon: 'fire' }]);
   for (const projects of [[project, project, project, project], [{ ...project, icon: 'fake' }], [{ ...project, url: 'javascript:alert(1)' }], [{ ...project, name: '' }]]) assert.throws(() => validateProfile({ projects }), { status: 400 });
 });
+test('profile highlights are unique, bounded and only accept earned achievements', () => {
+  const { validateFeaturedAchievements } = require('./profile-settings');
+  assert.deepEqual(validateProfile({ featuredAchievements: ['Primeiro commit'] }).featuredAchievements, ['Primeiro commit']);
+  assert.deepEqual(validateFeaturedAchievements(['Primeiro commit'], ['Primeiro commit']), ['Primeiro commit']);
+  assert.throws(() => validateFeaturedAchievements(['Bloqueada'], ['Primeiro commit']), { status: 400 });
+  assert.throws(() => validateProfile({ featuredAchievements: ['A', 'A'] }), { status: 400 });
+  assert.throws(() => validateProfile({ featuredAchievements: ['A', 'B', 'C', 'D'] }), { status: 400 });
+});
