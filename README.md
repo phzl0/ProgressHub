@@ -1,25 +1,60 @@
-# Progress Hub — Beta
+# Progress Hub
 
-> **Projeto em fase beta.** Interface, regras de pontuação e integrações estão em evolução. O produto se chama **Progress Hub**; o repositório ainda se chama `QuestLog`.
+> Comunidade de desenvolvedores ligada ao GitHub, em que contribuições viram XP, níveis, missões e conquistas.
 
-## Comece aqui: usar ou executar
+**Status:** beta · **Linguagem principal:** JavaScript · **Origem:** evolução do projeto aberto [QuestLog](https://github.com/hussaino03/QuestLog)
 
-| O que você quer fazer | Caminho |
+> **Onde está o código:** a versão atual fica na branch [`feat/github-community-mvp`](https://github.com/phzl0/ProgressHub/tree/feat/github-community-mvp). A `main` ainda guarda a base antiga, e os comandos abaixo já baixam a branch certa.
+
+## O que faz
+
+A pessoa entra com a conta do GitHub, e o sistema transforma as contribuições dela em progresso visível: carreira, temporadas, classificação e conquistas. Também há espaços para conversar e colaborar.
+
+O XP mede participação na plataforma. Não é certificado de qualidade técnica.
+
+## Principais recursos
+
+| Área | Recursos |
 | --- | --- |
-| Participar da comunidade já hospedada | Acesse o endereço da interface fornecido pelo responsável; veja abaixo. |
-| Rodar uma cópia no Linux ou Windows | Use o passo a passo Docker deste README. |
-| Conectar/publicar sua própria cópia no servidor | Configure Vercel + Render + MongoDB Atlas na seção de servidor. |
+| Perfil | Identidade, carreira, projetos e conquistas |
+| GitHub | Login e sincronização das contribuições |
+| Competição | XP, níveis, classificação e temporadas |
+| Missões | Objetivos com progresso e recompensas |
+| Comunidade | Publicações, interações, grupos e colaboração |
+| Preferências | Aparência, privacidade e notificações |
 
-**Branch da comunidade: [`feat/github-community-mvp`](https://github.com/phzl0/QuestLog/tree/feat/github-community-mvp).** A `main` ainda contém a base antiga. Os comandos abaixo selecionam a versão do Progress Hub; clonar apenas a `main` não entrega a mesma aplicação.
+## Como foi desenvolvido
 
-### Acessar a comunidade pelo servidor — Linux e Windows
+- **Ponto de partida:** o QuestLog, um projeto aberto de produtividade. A comunidade, as temporadas e a ligação com o GitHub foram acrescentadas depois; parte do código e das telas antigas continua no repositório.
+- **Interface e API separadas:** o React conversa com a API em Express pelo caminho `/api`.
+- **Sincronização à parte:** um processo próprio busca as contribuições no GitHub. No servidor gratuito, ele pode rodar junto da API.
+- **Segurança:** o login usa OAuth do GitHub, os tokens são guardados cifrados e as sessões ficam no MongoDB.
+- **Testes:** interface, regras de pontuação e API têm testes automáticos no GitHub Actions.
 
-1. Obtenha com o responsável a **URL HTTPS da interface na Vercel**. O acesso é pelo navegador, igual nos dois sistemas; não precisa instalar Docker, acessar SSH ou conhecer senhas do banco.
-2. Abra essa URL e use o botão de acesso pelo **GitHub**. Confira a autorização solicitada e conclua o retorno para a aplicação.
-3. Após entrar, confira seu perfil e a sincronização. Escolha na interface se deseja participar da classificação pública.
-4. Se o servidor estiver indisponível, o responsável precisa conferir a configuração e o deploy descritos abaixo. Recarregar a página não corrige credenciais OAuth ou banco ausentes.
+As regras de pontuação e privacidade estão no [guia da comunidade](https://github.com/phzl0/ProgressHub/blob/feat/github-community-mvp/docs/GITHUB_COMMUNITY.md).
 
-**Situação de referência:** o repositório configura a API em `https://progress-hub-api-q9hc.onrender.com`, mas isso é o backend, não a página de entrada. Na conferência de 28/10/2026, `/api/health` respondeu HTTP 503. A URL definitiva da interface não está confirmada neste README; não trate o ambiente como pronto até validar saúde, proxy e login reais. Consulte o [registro da publicação](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/docs/PUBLISH_STATUS.md).
+## Tecnologias
+
+| Camada | Ferramentas |
+| --- | --- |
+| Linguagens | JavaScript e CSS |
+| Interface | React, Vite, Framer Motion e Lucide |
+| Servidor | Node.js, Express e Passport |
+| Banco de dados e sessões | MongoDB e connect-mongo |
+| Ambiente | Docker e Docker Compose |
+| Hospedagem preparada | Vercel, Render e MongoDB Atlas |
+| Testes | Jest, Testing Library, Node Test Runner e GitHub Actions |
+
+## Estrutura
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `client/` | Interface |
+| `server/` | API e sincronização |
+| `docs/` | Guias técnicos (na branch da comunidade) |
+| `deploy/`, `render.yaml` | Preparação do servidor (na branch da comunidade) |
+
+## Como executar
 
 ### Rodar no Linux
 
@@ -28,12 +63,12 @@
 **2. Baixe a branch correta e copie a configuração de exemplo:**
 
 ```bash
-git clone --branch feat/github-community-mvp https://github.com/phzl0/QuestLog.git
-cd QuestLog
+git clone --branch feat/github-community-mvp https://github.com/phzl0/ProgressHub.git
+cd ProgressHub
 cp example.env .env.test
 ```
 
-Faça a cópia apenas na primeira instalação. Se `.env.test` já existir, preserve seu conteúdo. Se o repositório for privado, sua conta GitHub precisa ter acesso; quem já usa SSH pode trocar somente a URL do clone por `git@github.com:phzl0/QuestLog.git`.
+Faça a cópia apenas na primeira instalação. Se `.env.test` já existir, preserve seu conteúdo. Se o repositório for privado, sua conta GitHub precisa ter acesso; quem já usa SSH pode trocar somente a URL do clone por `git@github.com:phzl0/ProgressHub.git`.
 
 **3. Configure sua conta GitHub e os segredos** conforme a seção **Configuração local obrigatória** abaixo. Edite `.env.test` no editor de sua preferência.
 
@@ -56,8 +91,8 @@ Aguarde o servidor conectar ao MongoDB. `Ctrl+C` sai dos logs sem parar os servi
 **2. No PowerShell, baixe a branch e copie o exemplo:**
 
 ```powershell
-git clone --branch feat/github-community-mvp https://github.com/phzl0/QuestLog.git
-cd QuestLog
+git clone --branch feat/github-community-mvp https://github.com/phzl0/ProgressHub.git
+cd ProgressHub
 Copy-Item example.env .env.test
 notepad .env.test
 ```
@@ -101,13 +136,13 @@ SESSION_SECRET=COLE_O_PRIMEIRO_SEGREDO_GERADO
 GITHUB_TOKEN_KEY=COLE_O_SEGUNDO_SEGREDO_GERADO
 ```
 
-Os textos `SEU_...` e `COLE_...` são instruções, não valores prontos. `GITHUB_TOKEN_KEY` precisa ter 64 caracteres hexadecimais. As credenciais ilustrativas do exemplo não autenticam contas reais. Google, Todoist, TickTick e IA não são necessários para usar a comunidade GitHub.
+Os textos `SEU_...` e `COLE_...` são instruções, não valores prontos. `GITHUB_TOKEN_KEY` precisa ter 64 caracteres hexadecimais. As credenciais ilustrativas do exemplo não autenticam contas reais. Google, Todoist, TickTick e Gemini não são necessários para usar a comunidade GitHub.
 
-Não publique `.env.test` ou segredos. Preserve a chave de tokens junto do backup: trocá-la impede ler tokens já salvos e exige reconectar contas. Para outras opções, veja o [guia da comunidade](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/docs/GITHUB_COMMUNITY.md).
+Não publique `.env.test` ou segredos. Preserve a chave de tokens junto do backup: trocá-la impede ler tokens já salvos e exige reconectar contas. Para outras opções, veja o [guia da comunidade](https://github.com/phzl0/ProgressHub/blob/feat/github-community-mvp/docs/GITHUB_COMMUNITY.md).
 
 ### Atualizar, parar e conferir
 
-Na pasta `QuestLog`, já na branch da comunidade:
+Na pasta `ProgressHub`, já na branch da comunidade:
 
 ```bash
 git pull --ff-only
@@ -124,7 +159,7 @@ docker compose --env-file .env.test down
 
 Não acrescente `-v`, pois remove o volume do MongoDB. O worker local só sincroniza enquanto Docker e computador estiverem ligados. Falhas de OAuth pedem conferir a URL de retorno; falhas de dados pedem conferir os logs de `server` e `community-worker`.
 
-## Conectar sua própria cópia ao servidor — responsável técnico
+## Publicar a sua cópia em um servidor
 
 A arquitetura preparada usa **Vercel para a interface**, **Render para API e sincronização** e **MongoDB Atlas para persistência**. O navegador usa a origem da interface; o caminho `/api` é encaminhado até o Render. Não coloque a URI do Atlas ou o Client Secret no frontend.
 
@@ -132,11 +167,11 @@ A arquitetura preparada usa **Vercel para a interface**, **Render para API e sin
 
 - Prepare seu banco Atlas com usuário restrito à aplicação e acesso de rede compatível com os endereços de saída do Render. O banco usado pela aplicação é `usersDB`.
 - Crie uma OAuth App para o ambiente hospedado, separada da local. A homepage é a URL HTTPS da interface; o callback é essa mesma origem seguida de `/api/community/auth/callback`.
-- Para migrar uma instalação existente, preserve `GITHUB_TOKEN_KEY` e siga [backup e restauração](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/docs/BACKUP_RESTORE.md). Clonar o repositório não transfere usuários, histórico ou demos.
+- Para migrar uma instalação existente, preserve `GITHUB_TOKEN_KEY` e siga [backup e restauração](https://github.com/phzl0/ProgressHub/blob/feat/github-community-mvp/docs/BACKUP_RESTORE.md). Clonar o repositório não transfere usuários, histórico ou demos.
 
 ### 2. API no Render
 
-Para uma instalação nova, use o [`render.yaml`](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/render.yaml) da branch da comunidade, ou configure um Web Service Docker com Dockerfile `server/Dockerfile` e contexto `server`. Se o serviço já existir, atualize sua configuração em vez de criar outro. Confirmar a criação de um Blueprint inicia a primeira publicação.
+Para uma instalação nova, use o [`render.yaml`](https://github.com/phzl0/ProgressHub/blob/feat/github-community-mvp/render.yaml) da branch da comunidade, ou configure um Web Service Docker com Dockerfile `server/Dockerfile` e contexto `server`. Se o serviço já existir, atualize sua configuração em vez de criar outro. Confirmar a criação de um Blueprint inicia a primeira publicação.
 
 No ambiente do serviço, configure:
 
@@ -163,7 +198,7 @@ Com **Node.js 22.12 ou superior** instalado, execute na raiz da sua cópia, subs
 node scripts/prepare-vercel.mjs https://SUA-API.onrender.com
 ```
 
-Esse comando gera `client/vercel.json` com o encaminhamento de `/api`; não executa deploy. Em uma cópia própria, confira a origem gerada antes de publicá-la. O arquivo atual do projeto aponta para a API de referência citada acima; substitua-a se estiver criando outro servidor.
+Esse comando gera `client/vercel.json` com o encaminhamento de `/api`; não executa deploy. Em uma cópia própria, confira a origem gerada antes de publicá-la. O arquivo atual do projeto aponta para a API de referência deste projeto; substitua-a se estiver criando outro servidor.
 
 Na Vercel, use a branch `feat/github-community-mvp`, pasta raiz `client`, instalação `npm ci`, build `npm run build` e saída `build`. Deixe `REACT_APP_PROD` sem configuração para o build usar `/api`. Depois de confirmar a URL pública, atualize `CLIENT`, o callback no Render e o callback da OAuth App com essa mesma origem.
 
@@ -173,41 +208,25 @@ Na Vercel, use a branch `feat/github-community-mvp`, pasta raiz `client`, instal
 
 Confira API saudável, login/logout reais pelo domínio público, persistência no Atlas, sincronização e acesso com duas contas. O Blueprint e a configuração Vercel mantêm deploy automático desligado; commits não são uma confirmação de publicação. Esta documentação não executa deploy nem altera serviços.
 
-No [Render Free](https://render.com/docs/free), o serviço pode pausar após 15 minutos sem tráfego. Enquanto pausado, o worker embutido não sincroniza; no próximo acesso pode haver espera de inicialização. Veja [Render e suas limitações](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/docs/RENDER_FREE.md) e [preparação de produção](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/docs/PRODUCTION_READINESS.md).
+No [Render Free](https://render.com/docs/free), o serviço pode pausar após 15 minutos sem tráfego. Enquanto pausado, o worker embutido não sincroniza; no próximo acesso pode haver espera de inicialização. Veja [Render e suas limitações](https://github.com/phzl0/ProgressHub/blob/feat/github-community-mvp/docs/RENDER_FREE.md) e [preparação de produção](https://github.com/phzl0/ProgressHub/blob/feat/github-community-mvp/docs/PRODUCTION_READINESS.md).
 
-## Sobre o projeto
+## Testes
 
-O **Progress Hub é uma comunidade competitiva de desenvolvedores conectada ao GitHub**. A proposta é transformar contribuições de desenvolvimento em progresso visível: carreira, temporadas, classificações, missões e conquistas, junto de espaços para interação e colaboração.
+Na branch da comunidade, depois de `npm ci` em cada pasta:
 
-A competição busca incentivar constância e participação. XP é uma regra de engajamento da plataforma, não uma certificação de qualidade técnica ou experiência profissional. Na beta, regras e cobertura dos dados podem mudar.
+```bash
+cd client && npm test && npm run build
+cd ../server && npm test
+```
 
-### Áreas da beta
+## Limites
 
-| Área | Proposta |
-| --- | --- |
-| Perfil | Identidade, carreira, projetos e conquistas |
-| GitHub | Login e sincronização de contribuições elegíveis |
-| Competição | XP, níveis, classificações e temporadas |
-| Missões | Objetivos com progresso e recompensas de participação |
-| Comunidade | Feed, interações, grupos e colaboração |
-| Preferências | Aparência, privacidade e notificações |
+- A interface está publicada em [progress-hub-ten.vercel.app](https://progress-hub-ten.vercel.app/), mas a API hospedada respondia com erro 503 em 30/12/2026. Até ela voltar, use a instalação local.
+- Limites e falhas das APIs do GitHub podem atrasar a sincronização.
+- As regras de pontuação ainda podem mudar.
 
-A disponibilidade depende da versão e da configuração do ambiente. Limites e falhas das APIs do GitHub podem atrasar a sincronização. Consulte as [regras de pontuação e privacidade](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/docs/GITHUB_COMMUNITY.md) antes de interpretar os rankings.
+## Créditos e licença
 
-## Tecnologias e organização
+O Progress Hub evolui a partir do [QuestLog, de hussaino03](https://github.com/hussaino03/QuestLog), sob a [licença MIT](LICENSE).
 
-| Camada | Tecnologias |
-| --- | --- |
-| Interface | React, JavaScript, Vite, CSS, Lucide React, Framer Motion |
-| Backend | Node.js, Express, Passport, sessões |
-| Banco e sessões | MongoDB, connect-mongo |
-| Ambiente local | Docker e Docker Compose; worker separado |
-| Hospedagem preparada | Vercel + Render + MongoDB Atlas; worker embutido no Render |
-
-`client/` contém a interface; `server/`, a API e os processos de sincronização. As integrações e telas antigas de produtividade pertencem à base QuestLog e não definem a proposta atual da comunidade.
-
-## Origem e créditos
-
-O Progress Hub evolui a partir do [QuestLog, de hussaino03](https://github.com/hussaino03/QuestLog), originalmente voltado à produtividade gamificada. O nome do repositório e partes do código preservam essa origem.
-
-Adaptação e manutenção: [phzl0](https://github.com/phzl0). Consulte a [licença do repositório](https://github.com/phzl0/QuestLog/blob/feat/github-community-mvp/LICENSE) e os guias técnicos da branch da comunidade.
+Adaptação e manutenção: [phzl0](https://github.com/phzl0).
